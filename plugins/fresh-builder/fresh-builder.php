@@ -62,6 +62,7 @@ function fb_create_page($slug, $title, $content) {
     return (int)$id;
 }
 function fb_setup_structure($site) {
+    if (!get_option('fresh_builder_logo_url')) { update_option('fresh_builder_logo_url', 'https://www.freshcrackers.cz/wp-content/uploads/2023/10/Fresh-Crackers-Logo.png'); }
     foreach ($site['landing'] as $page) {
         $html = '<p>' . esc_html($page['intro']) . '</p><ul>';
         foreach ($page['links'] as $link) { $html .= '<li><a href="' . esc_url(home_url('/' . $link['slug'] . '/')) . '">' . esc_html($link['title']) . '</a></li>'; }
@@ -99,7 +100,7 @@ add_shortcode('fresh_builder_magazine', function () {
     return $out.'</div>';
 });
 add_shortcode('fresh_builder_home', function () {
-    $out='<section class="fresh-hero"><h1>Podnikejme společně.</h1><p>Informace, zkušenosti, kontakty a nástroje pro vaše podnikání.</p>';
+    $out='<section class="fresh-hero"><img class="fresh-hero-image" src="https://www.freshcrackers.cz/wp-content/uploads/2023/10/uvod-predel_2560x800_FC-komunita2.jpg" alt="" loading="eager"><h1>Podnikejme společně.</h1><p>Informace, zkušenosti, kontakty a nástroje pro vaše podnikání.</p>';
     if (shortcode_exists('fresh_advisor_button')) { $out.=do_shortcode('[fresh_advisor_button]'); }
     $out.='</section><section class="fresh-section"><h2>S čím vám můžeme pomoci?</h2><div class="fresh-grid">';
     foreach ([['finance-a-dotace','Dotace a finance','Možnosti financování podnikání.'],['ziskavani-zakazniku','Získávání zákazníků','Marketing a obchodní příležitosti.'],['data-a-pruzkumy','Data a průzkumy','Informace pro lepší rozhodnutí.'],['automatizace','Automatizace','Ušetřete čas při každodenní práci.'],['online-podnikani','Online podnikání','Web, obsah a obchod.'],['rozvoj-firmy','Rozvoj firmy','Strategie a další krok vašeho podnikání.']] as $x) { $out.=fb_home_link($x[0],$x[1],$x[2]); }

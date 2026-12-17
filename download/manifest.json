@@ -4,12 +4,12 @@
   "packages": [
     {
       "file": "fresh-theme-0.2.0-beta.1.zip",
-      "sha256": "57bca840d17b74223cbdba5aae5fe2f986df25e8767e16d7c152004ea1714fd9",
+      "sha256": "70c0e30fb946465b8ab99de6fb52ac1ec88b7660656b63d1ea1a91013e9f2bba",
       "required_file": "fresh-theme/style.css"
     },
     {
       "file": "fresh-builder-0.2.0-beta.1.zip",
-      "sha256": "e40d94a1152abe006a4dde3a7089f4620382672b2a4d9f399c72142b2ebc5cba",
+      "sha256": "1eb636c7410ff963b2f44493fe35a4b2b1a38805c38e8561f6af9f558b737c6c",
       "required_file": "fresh-builder/fresh-builder.php"
     }
   ]
