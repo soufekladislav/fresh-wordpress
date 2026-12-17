@@ -38,3 +38,26 @@ assert_fc(strpos(get_page_by_path('kontakt')->post_content, '[fresh_builder_cont
 assert_fc(fb_prepare_woocommerce() === '', 'active WooCommerce reused');
 assert_fc($products1 >= 20, 'products imported when WooCommerce active');
 echo "OK: AJAX install, content, WooCommerce products and idempotence\n";
+
+$home = get_page_by_path('fresh-pilot');
+assert_fc(has_block('core/group', $home), 'P0 home uses native groups');
+assert_fc(has_block('core/heading', $home), 'P0 home uses native headings');
+assert_fc(strpos($home->post_content, '[products ids=') !== false, 'P0 live product listing');
+$business = get_page_by_path('sluzby');
+assert_fc($business->post_title === 'Podnikání', 'business page title');
+assert_fc((bool)get_post_meta($business->ID, '_fb_p0_original', true), 'original preserved');
+$business_id = $business->ID;
+$product = wc_get_product(get_page_by_path('konzultace', OBJECT, 'product')->ID);
+$product->set_regular_price('1234');
+$product->set_price('1234');
+$product->save();
+assert_fc(strpos(do_shortcode('[products ids="'.$product->get_id().'"]'), $product->get_price_html()) !== false, 'native price reflects actual product');
+fb_p0_apply();
+assert_fc(get_page_by_path('sluzby')->ID === $business_id, 'page ID preserved');
+assert_fc(get_post($collision)->post_content === 'Neměnit', 'unmanaged collision preserved on P0');
+wp_update_post(['ID'=>$business_id,'post_content'=>'Vlastní úprava P0']);
+fb_p0_apply();
+assert_fc(get_post($business_id)->post_content === 'Vlastní úprava P0', 'edited P0 content preserved');
+assert_fc(wp_count_posts('product')->publish === $products1, 'P0 no product duplication');
+assert_fc((float)wc_get_product($product->get_id())->get_price() === 1234.0, 'P0 does not change price');
+echo "OK: P0 native blocks, live products, page IDs, preservation and idempotence\n";

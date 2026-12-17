@@ -1,0 +1,817 @@
+{
+  "version": "0.2.0-beta.2",
+  "pages": {
+    "fresh-pilot": {
+      "title": "Domů",
+      "headline": "Chytrý partner pro vaše podnikání.",
+      "intro": "Správná data pro správné rozhodnutí. Společně najdeme cestu k zákazníkům, zjednodušíme práci a postavíme obchodní systém, který dává smysl.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2023/10/uvod-predel_2560x800_FC-komunita2.jpg",
+      "action": "Probrat svůj záměr",
+      "section": "Co právě potřebujete vyřešit?",
+      "cards": [
+        "finance-a-dotace",
+        "ziskavani-zakazniku",
+        "data-a-pruzkumy",
+        "automatizace",
+        "online-podnikani",
+        "rozvoj-firmy"
+      ],
+      "benefits": [
+        [
+          "Data",
+          "Zjistíme, co se skutečně děje na trhu a ve vaší firmě."
+        ],
+        [
+          "Strategie",
+          "Vybereme nejmenší krok s měřitelným obchodním přínosem."
+        ],
+        [
+          "Realizace",
+          "Propojíme lidi, technologie a konkrétní obchodní řešení."
+        ]
+      ],
+      "offers": [
+        "konzultace",
+        "datovy-analytik",
+        "fresh-ai-audit"
+      ],
+      "more": [
+        "fresh-business",
+        "prilezitosti",
+        "magazin",
+        "nastroje"
+      ],
+      "references": true,
+      "closing": "Nemusíte vědět, jaké řešení potřebujete. Stačí nám říct, co chcete změnit."
+    },
+    "sluzby": {
+      "title": "Podnikání",
+      "headline": "Nezačínejte službou. Začněte tím, co potřebujete vyřešit.",
+      "intro": "Od informací a rozhodnutí přes získávání zákazníků až po automatizaci. Vyberte si svůj cíl a najděte konkrétní řešení, nikoli katalog technologií.",
+      "action": "Najít správný první krok",
+      "section": "Vyberte svůj podnikatelský cíl",
+      "cards": [
+        "finance-a-dotace",
+        "ziskavani-zakazniku",
+        "data-a-pruzkumy",
+        "automatizace",
+        "online-podnikani",
+        "rozvoj-firmy"
+      ],
+      "benefits": [
+        [
+          "Kde jste dnes",
+          "Probereme situaci, zákazníky a dostupné zdroje."
+        ],
+        [
+          "Kam chcete dojít",
+          "Stanovíme obchodní cíl a realistickou prioritu."
+        ],
+        [
+          "Co udělat jako první",
+          "Vyberete konkrétní nabídku nebo s námi proberete individuální zadání."
+        ]
+      ],
+      "offers": [
+        "konzultace",
+        "datovy-analytik",
+        "marketingovy-partner",
+        "fresh-ai-audit"
+      ],
+      "more": [
+        "weby",
+        "fresh-ai",
+        "chytre-kampane",
+        "fresh-security"
+      ],
+      "references": true,
+      "closing": "Nejste si jistí? Společný čas nebo krátká poptávka nám pomohou najít směr."
+    },
+    "finance-a-dotace": {
+      "title": "Finance a dotace",
+      "headline": "Najděte možnosti financování svého podnikatelského záměru.",
+      "intro": "Chcete rozjet projekt, investovat nebo modernizovat firmu? Nejdříve si ujasněme záměr, rozpočet, časový plán a podmínky, které je potřeba prověřit.",
+      "action": "Probrat financování",
+      "section": "Začněte konkrétním záměrem",
+      "benefits": [
+        [
+          "Příprava záměru",
+          "Popište investici, firmu, lokalitu a očekávaný výsledek."
+        ],
+        [
+          "Možnosti financování",
+          "Prověříme, kde má smysl hledat relevantní informace a s kým je konzultovat."
+        ],
+        [
+          "Další postup",
+          "Domluvíme potřebné podklady a další krok. Nejde o garanci získání dotace."
+        ]
+      ],
+      "offers": [
+        "konzultace"
+      ],
+      "more": [
+        "data-a-pruzkumy",
+        "rozvoj-firmy",
+        "fresh-business"
+      ],
+      "closing": "Napište nám obor, plánovanou investici a místo realizace."
+    },
+    "ziskavani-zakazniku": {
+      "title": "Získávání zákazníků",
+      "headline": "Proměňte viditelnost firmy v poptávky.",
+      "intro": "Nestačí přivádět návštěvníky. Potřebujete správnou nabídku, správné publikum a jednoduchou cestu od prvního kontaktu k objednávce.",
+      "action": "Probrat akvizici",
+      "section": "Kde se ztrácejí zákazníci?",
+      "benefits": [
+        [
+          "Zákazníci a nabídka",
+          "Ujasníme si, komu prodáváte a proč by si měl vybrat vás."
+        ],
+        [
+          "Viditelnost",
+          "SEO, obsah, sociální sítě a vhodné kampaně podle cíle."
+        ],
+        [
+          "Konverze a follow-up",
+          "Poptávky, formuláře, měření a navazující komunikace."
+        ]
+      ],
+      "offers": [
+        "viditelny-web-ve-vyhledavani",
+        "akvizice-pres-obsah-a-socialni-site",
+        "web-ktery-ziskava-poptavky",
+        "marketingovy-partner"
+      ],
+      "more": [
+        "chytre-kampane",
+        "marketingova-kalkulacka",
+        "data-a-pruzkumy"
+      ],
+      "closing": "Popište, jak dnes získáváte zákazníky a co vám nefunguje."
+    },
+    "data-a-pruzkumy": {
+      "title": "Data a průzkumy",
+      "headline": "Přestaňte rozhodovat naslepo.",
+      "intro": "Informace o trhu, zákaznících a konkurenci jsou základ podnikání. Pomůžeme vám formulovat otázky, najít relevantní data a převést je do rozhodnutí.",
+      "action": "Poptat průzkum",
+      "section": "Od otázky k použitelnému závěru",
+      "benefits": [
+        [
+          "Výzkumná otázka",
+          "Společně pojmenujeme, jaké rozhodnutí potřebujete udělat."
+        ],
+        [
+          "Sběr dat",
+          "Vybereme dostupné zdroje a případně krátké dotazníkové šetření."
+        ],
+        [
+          "Vyhodnocení",
+          "Dostanete interpretaci, omezení dat a návrh dalších kroků."
+        ]
+      ],
+      "offers": [
+        "datovy-analytik",
+        "konzultace"
+      ],
+      "more": [
+        "data-a-analyzy",
+        "marketingova-kalkulacka",
+        "magazin"
+      ],
+      "closing": "Řekněte nám, co potřebujete zjistit a proč."
+    },
+    "automatizace": {
+      "title": "Automatizace",
+      "headline": "Méně přepisování. Více času na podnikání.",
+      "intro": "Zmapujeme opakující se práci, poptávky a datové toky. Vybereme proces, kde se vyplatí automatizovat, a ověříme přínos v pilotu.",
+      "action": "Popsat firemní proces",
+      "section": "Co může fungovat jednodušeji",
+      "benefits": [
+        [
+          "Komunikace",
+          "Připomínky, třídění a navazování na poptávky."
+        ],
+        [
+          "E-shop",
+          "Práce s produkty, objednávkami a zákaznickými dotazy."
+        ],
+        [
+          "Interní procesy",
+          "Přehled úkolů, dokumentů a opakovaných činností."
+        ]
+      ],
+      "offers": [
+        "fresh-ai-audit",
+        "automatizace-komunikace-a-follow-upu",
+        "ai-agent-na-miru-pro-tvoji-firmu",
+        "pilotni-ai-implementace-pro-e-shop"
+      ],
+      "more": [
+        "fresh-ai",
+        "fresh-lab",
+        "nastroje"
+      ],
+      "closing": "Kterou činnost opakujete každý den a kolik času vám bere?"
+    },
+    "online-podnikani": {
+      "title": "Online podnikání",
+      "headline": "Postavte online systém, který pomáhá prodávat.",
+      "intro": "Web, e-shop, obsah a komunikace mají společně vést zákazníka ke konkrétnímu rozhodnutí. Začněte řešením odpovídajícím současné fázi firmy.",
+      "action": "Probrat online projekt",
+      "section": "Vyberte podle své situace",
+      "benefits": [
+        [
+          "Prezentace",
+          "Důvěryhodný základ, nabídka a kontakt."
+        ],
+        [
+          "Poptávky",
+          "SEO, obsah a cesta k poptávce."
+        ],
+        [
+          "Prodej",
+          "WooCommerce, produkty, nákupní proces a návazné workflow."
+        ]
+      ],
+      "offers": [
+        "webova-vizitka",
+        "web-ktery-ziskava-poptavky",
+        "e-shop-ktery-prodava-a-setri-cas",
+        "pwa-aplikace"
+      ],
+      "more": [
+        "weby",
+        "shop-fresh",
+        "fresh-security"
+      ],
+      "references": true,
+      "closing": "Nevíte, zda potřebujete web, e-shop nebo aplikaci? Projdeme to společně."
+    },
+    "rozvoj-firmy": {
+      "title": "Rozvoj firmy",
+      "headline": "Najděte další smysluplný krok pro svou firmu.",
+      "intro": "Když se mění trh, nabídka nebo kapacity týmu, pomůže druhý pohled. Data, strategie a praktická realizace patří k sobě.",
+      "action": "Probrat růst firmy",
+      "section": "Na co se při rozvoji zaměřit",
+      "benefits": [
+        [
+          "Obchodní model",
+          "Zákazníci, nabídka, marže a opakovaný obchod."
+        ],
+        [
+          "Kapacity",
+          "Co zvládnete sami a kde potřebujete specialistu nebo automatizaci."
+        ],
+        [
+          "Prioritizace",
+          "Rozdělíme záměr na menší kroky a vybereme první."
+        ]
+      ],
+      "offers": [
+        "konzultace",
+        "datovy-analytik",
+        "marketingovy-partner",
+        "projektovy-manazer"
+      ],
+      "more": [
+        "fresh-business",
+        "prilezitosti",
+        "automatizace"
+      ],
+      "closing": "Co má vaše firma zvládnout v příštích měsících?"
+    },
+    "fresh-business": {
+      "title": "Fresh Business",
+      "headline": "Podnikejme společně.",
+      "intro": "Praktické znalosti, zkušenosti a kontakty pro lidi, kteří podnikají. Sdílíme postupy z vlastních projektů a otevíráme prostor pro odborná setkání.",
+      "action": "Mám zájem o Fresh Business",
+      "section": "Co zde najdete",
+      "benefits": [
+        [
+          "Informace",
+          "Články, analýzy a témata z praxe."
+        ],
+        [
+          "Setkání",
+          "Prostor pro výměnu zkušeností a společné řešení problémů."
+        ],
+        [
+          "Spolupráce",
+          "Hledejte specialisty, partnery a nové příležitosti."
+        ]
+      ],
+      "cards": [
+        "magazin",
+        "odborne-setkani",
+        "prilezitosti"
+      ],
+      "offers": [
+        "konzultace"
+      ],
+      "more": [
+        "data-a-pruzkumy",
+        "vydelavejte-s-nami"
+      ],
+      "closing": "Chcete se zapojit nebo navrhnout téma? Ozvěte se nám."
+    },
+    "prilezitosti": {
+      "title": "Příležitosti",
+      "headline": "Dobré projekty vznikají spoluprací.",
+      "intro": "Propojujeme lidi se zkušenostmi, obchodními příležitostmi a technologiemi. Najděte cestu spolupráce, která odpovídá tomu, co umíte a hledáte.",
+      "action": "Navrhnout spolupráci",
+      "section": "Jak se můžete zapojit",
+      "cards": [
+        "pro-partnery",
+        "pro-freelancery",
+        "pro-investory",
+        "vydelavejte-s-nami"
+      ],
+      "benefits": [
+        [
+          "Doporučení",
+          "Propojte nás s firmou, které naše řešení může pomoci."
+        ],
+        [
+          "Realizace",
+          "Zapojte své odborné schopnosti do konkrétních projektů."
+        ],
+        [
+          "Partnerství",
+          "Proberme dlouhodobý záměr, přínos a podmínky."
+        ]
+      ],
+      "more": [
+        "fresh-business",
+        "o-nas"
+      ],
+      "closing": "Napište, jak si spolupráci představujete."
+    },
+    "vydelavejte-s-nami": {
+      "title": "Vydělávejte s námi",
+      "headline": "Spojte své kontakty s užitečnými řešeními.",
+      "intro": "Pokud znáte podnikatele, kterému pomůže web, analýza nebo automatizace, probereme s vámi možnosti doporučování a obchodní spolupráce.",
+      "action": "Mám zájem o spolupráci",
+      "section": "Vyberte způsob spolupráce",
+      "cards": [
+        "pro-partnery",
+        "obchodnik",
+        "pro-freelancery"
+      ],
+      "benefits": [
+        [
+          "Doporučte",
+          "Představte nás zákazníkovi, kterému můžeme pomoci."
+        ],
+        [
+          "Domluvte podmínky",
+          "Ověříme vhodnost řešení a pravidla partnerského programu."
+        ],
+        [
+          "Spolupracujte",
+          "Podmínky a odměny se řídí platnou dohodou."
+        ]
+      ],
+      "more": [
+        "prilezitosti",
+        "fresh-business"
+      ],
+      "closing": "Chcete vědět, jak se zapojit?"
+    },
+    "weby": {
+      "title": "Weby",
+      "headline": "Web, který není jen vizitka.",
+      "intro": "Vytváříme firemní weby jako součást online obchodního systému. Jasná nabídka, obsah, SEO, formuláře a měření.",
+      "action": "Probrat web",
+      "section": "Co má web přinést",
+      "benefits": [
+        [
+          "Důvěra",
+          "Profesionální online prezentace."
+        ],
+        [
+          "Dohledatelnost",
+          "Obsah a technický základ pro vyhledávání."
+        ],
+        [
+          "Poptávky",
+          "Jasné CTA a jednoduchý kontakt."
+        ]
+      ],
+      "offers": [
+        "webova-vizitka",
+        "web-ktery-ziskava-poptavky",
+        "e-shop-ktery-prodava-a-setri-cas",
+        "technicka-sprava-wordpressu"
+      ],
+      "references": true,
+      "more": [
+        "ziskavani-zakazniku",
+        "online-podnikani"
+      ],
+      "closing": "Pošlete nám adresu svého webu nebo popis nového projektu."
+    },
+    "fresh-ai": {
+      "title": "Fresh AI",
+      "headline": "AI a automatizace s praktickým přínosem.",
+      "intro": "AI má smysl, když pomáhá konkrétnímu procesu. Začínáme auditem, navrhujeme workflow a ověřujeme ho v pilotu.",
+      "action": "Probrat AI řešení",
+      "section": "Od auditu k pilotu",
+      "benefits": [
+        [
+          "Audit",
+          "Najděte časově náročné procesy."
+        ],
+        [
+          "Pilot",
+          "Ověřte řešení na omezeném rozsahu."
+        ],
+        [
+          "Rozšíření",
+          "Po ověření výsledků přidejte další agendy."
+        ]
+      ],
+      "offers": [
+        "fresh-ai-audit",
+        "pilotni-ai-implementace-pro-e-shop",
+        "pilotni-ai-implementace-pro-stavebni-firmu",
+        "automatizace-komunikace-a-follow-upu",
+        "ai-zakaznicka-podpora-a-faq-asistent",
+        "ai-agent-na-miru-pro-tvoji-firmu"
+      ],
+      "more": [
+        "automatizace",
+        "fresh-lab",
+        "nastroje"
+      ],
+      "closing": "Povězte nám, kde dnes AI nebo automatizaci potřebujete."
+    },
+    "nastroje": {
+      "title": "Nástroje",
+      "headline": "Technologie, které pomáhají v každodenní práci.",
+      "intro": "Vyvíjíme vlastní WordPress pluginy, AI spolupracovníky a řešení pro e-commerce. Vyberte nástroj podle problému, který potřebujete řešit.",
+      "action": "Poradit s výběrem",
+      "section": "Vyberte oblast",
+      "cards": [
+        "fresh-lab",
+        "shop-fresh",
+        "fresh-ai",
+        "fresh-security"
+      ],
+      "offers": [
+        "fresh-core",
+        "plugin-optimalizace-obrazku",
+        "ai-engine",
+        "shop-fresh",
+        "pwa-aplikace"
+      ],
+      "closing": "Potřebujete vlastní řešení nebo napojení?"
+    },
+    "shop-fresh": {
+      "title": "Shop Fresh",
+      "headline": "Méně ruční práce při správě produktů.",
+      "intro": "Shop Fresh je nástroj pro produktová data a e-commerce workflow kolem WooCommerce. Probereme váš sortiment, zdroje dat a požadovaný způsob práce.",
+      "action": "Probrat svůj e-shop",
+      "section": "Kde šetřit čas",
+      "benefits": [
+        [
+          "Katalog",
+          "Práce s produkty a jejich daty."
+        ],
+        [
+          "Importy",
+          "Přehled zdrojů dat a plán jejich synchronizace."
+        ],
+        [
+          "Workflow",
+          "Zjednodušení opakovaných činností v e-shopu."
+        ]
+      ],
+      "offers": [
+        "shop-fresh",
+        "woocommerce-produktove-workflow",
+        "pilotni-ai-implementace-pro-e-shop"
+      ],
+      "more": [
+        "online-podnikani",
+        "nastroje"
+      ],
+      "closing": "Napište, jak dnes spravujete produkty a kde ztrácíte čas."
+    },
+    "fresh-lab": {
+      "title": "Fresh Lab",
+      "headline": "Digitální firma, kterou stavíme i sami na sobě.",
+      "intro": "Fresh Lab je naše vývojová laboratoř. Na vlastních projektech ověřujeme, kde AI spolupracovníci, data a automatizace přinášejí praktický užitek.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/10/fresh-hub.png",
+      "action": "Probrat pilot",
+      "section": "Co právě rozvíjíme",
+      "benefits": [
+        [
+          "Linda",
+          "Obsah a komunikace."
+        ],
+        [
+          "Boban",
+          "SEO a optimalizace webu."
+        ],
+        [
+          "Karel",
+          "Řízení projektů a vývoj."
+        ],
+        [
+          "Viki",
+          "E-commerce."
+        ],
+        [
+          "Ema",
+          "E-mailová komunikace."
+        ],
+        [
+          "Fresh AI",
+          "Společné technologické zázemí."
+        ]
+      ],
+      "offers": [
+        "fresh-ai-audit",
+        "ai-agent-na-miru-pro-tvoji-firmu",
+        "fresh-core"
+      ],
+      "more": [
+        "fresh-ai",
+        "nastroje"
+      ],
+      "closing": "Chcete ověřit některý postup ve vlastní firmě?"
+    },
+    "fresh-security": {
+      "title": "Fresh Security",
+      "headline": "Technologie chrání data. Lidé rozhodují, jestli ochrana vydrží.",
+      "intro": "Prevence, vzdělávání zaměstnanců a technická pomoc při incidentech. Vyberte řešení podle toho, co právě potřebujete.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/10/cybersecurity.jpg",
+      "action": "Popsat bezpečnostní problém",
+      "section": "Prevence a praktická pomoc",
+      "benefits": [
+        [
+          "Vzdělávání",
+          "Praktická informační bezpečnost a prevence podvodů."
+        ],
+        [
+          "Napadený web",
+          "Technická kontrola a odstranění nalezených hrozeb."
+        ],
+        [
+          "Napadený účet",
+          "Asistence při obnově; konečné rozhodnutí náleží provozovateli platformy."
+        ]
+      ],
+      "offers": [
+        "vzdelavaci-kurzy-informacni-bezpecnosti",
+        "vycisteni-napadeneho-webu",
+        "pomoc-s-obnovou-napadeneho-uctu-na-socialni-siti",
+        "technicka-sprava-wordpressu"
+      ],
+      "more": [
+        "weby",
+        "nastroje"
+      ],
+      "closing": "Popište situaci; neposílejte hesla ani citlivé přístupové údaje."
+    },
+    "chytre-kampane": {
+      "title": "Chytré kampaně",
+      "headline": "Marketing hodnoťte podle obchodního výsledku.",
+      "intro": "Propojme cíle, data, kreativní obsah, SEO a podle potřeby placené kampaně. Rozhodnutí o investici se má opírat o měření.",
+      "action": "Probrat marketing",
+      "section": "Co společně vyhodnotíme",
+      "benefits": [
+        [
+          "Cíle",
+          "Poptávky, prodeje nebo jiný obchodní výsledek."
+        ],
+        [
+          "Kanály",
+          "Vybereme místa, kde lze oslovit správné publikum."
+        ],
+        [
+          "Měření",
+          "Průběžná zpětná vazba a rozhodnutí podle výsledků."
+        ]
+      ],
+      "offers": [
+        "marketingovy-partner",
+        "ppc-specialista",
+        "akvizice-pres-obsah-a-socialni-site"
+      ],
+      "more": [
+        "ziskavani-zakazniku",
+        "marketingova-kalkulacka"
+      ],
+      "closing": "Jaké výsledky očekáváte od svého marketingu?"
+    },
+    "data-a-analyzy": {
+      "title": "Data a analýzy",
+      "headline": "Od správné otázky k podkladu pro rozhodnutí.",
+      "intro": "Připravíme návrh průzkumu, dohledání dostupných dat a jejich vyhodnocení s ohledem na to, co potřebujete rozhodnout.",
+      "action": "Poptat analýzu",
+      "section": "Co může analýza řešit",
+      "benefits": [
+        [
+          "Trh",
+          "Velikost, vývoj a konkrétní segmenty."
+        ],
+        [
+          "Zákazníci",
+          "Potřeby, chování a rozhodovací kritéria."
+        ],
+        [
+          "Firma",
+          "Porovnání dat, výkonnosti a obchodních příležitostí."
+        ]
+      ],
+      "offers": [
+        "datovy-analytik",
+        "konzultace"
+      ],
+      "more": [
+        "data-a-pruzkumy",
+        "marketingova-kalkulacka"
+      ],
+      "closing": "Napište nám otázku, na kterou hledáte odpověď."
+    },
+    "pro-partnery": {
+      "title": "Pro partnery",
+      "headline": "Doporučte užitečné řešení a vydělávejte společně s námi.",
+      "intro": "Znáte firmu, která potřebuje data, web, marketing nebo automatizaci? Propojte nás a zjistěte, jak funguje partnerský program.",
+      "action": "Mám zájem o partnerství",
+      "section": "Jak spolupráce probíhá",
+      "benefits": [
+        [
+          "Doporučení",
+          "Představte nás zákazníkovi, kterému můžeme pomoci."
+        ],
+        [
+          "Nabídka",
+          "Společně vyjasníme vhodné řešení a obchodní podmínky."
+        ],
+        [
+          "Odměna",
+          "Původní nabídka uvádí 15 % z realizace; konkrétní podmínky potvrdíme podle platného programu."
+        ]
+      ],
+      "more": [
+        "obchodnik",
+        "vydelavejte-s-nami"
+      ],
+      "closing": "Domluvme si pravidla spolupráce."
+    },
+    "pro-freelancery": {
+      "title": "Pro freelancery",
+      "headline": "Odbornost, nástroje a spolupráce na konkrétních projektech.",
+      "intro": "Propojujeme specialisty z marketingu, vývoje, SEO, dat a automatizace. Můžete doporučovat zákazníky nebo se zapojit do realizace.",
+      "action": "Představit svou odbornost",
+      "section": "Jak se zapojit",
+      "benefits": [
+        [
+          "Specialista",
+          "Představte zkušenosti, kapacitu a oblast, ve které pracujete."
+        ],
+        [
+          "Realizace",
+          "Probereme konkrétní projekt a způsob spolupráce."
+        ],
+        [
+          "Doporučení",
+          "Pokud máte vhodné kontakty, zjistěte podmínky partnerského programu."
+        ]
+      ],
+      "more": [
+        "pro-partnery",
+        "nastroje"
+      ],
+      "closing": "Napište nám, čemu se věnujete a jak chcete spolupracovat."
+    },
+    "pro-investory": {
+      "title": "Pro investory",
+      "headline": "Partnerství pro rozvoj digitálních projektů.",
+      "intro": "Fresh Crackers spojuje marketing, technologie, vlastní nástroje a zkušenosti z reálných firemních projektů. Hledáme partnery, kteří mohou přispět k rozvoji konkrétního záměru.",
+      "action": "Probrat partnerství",
+      "section": "Kde hledáme průnik",
+      "benefits": [
+        [
+          "Zkušenosti",
+          "Oborová znalost a zkušenosti s růstem."
+        ],
+        [
+          "Technologie",
+          "Napojení na konkrétní produkty a pilotní projekty."
+        ],
+        [
+          "Kapitál",
+          "Individuálně posuzované možnosti spolupráce; nejde o veřejnou investiční nabídku."
+        ]
+      ],
+      "more": [
+        "fresh-lab",
+        "o-nas"
+      ],
+      "closing": "Představte nám svůj zájem a očekávání."
+    },
+    "o-nas": {
+      "title": "O nás",
+      "headline": "Chytrý partner pro podnikání.",
+      "intro": "Od roku 2014 spojujeme marketing, technologie a praktické zkušenosti s podnikáním. Nechceme prodávat jen web. Chceme pomáhat firmám dělat informovaná rozhodnutí a vytvářet funkční obchodní systémy.",
+      "action": "Poznat nás v praxi",
+      "section": "Jak pracujeme",
+      "benefits": [
+        [
+          "Data",
+          "Nejprve fakta a potřeby zákazníka."
+        ],
+        [
+          "Strategie",
+          "Teprve potom návrh dalších kroků."
+        ],
+        [
+          "Realizace",
+          "Technologie jako nástroj, ne cíl."
+        ]
+      ],
+      "more": [
+        "muj-pribeh",
+        "fresh-lab",
+        "sluzby"
+      ],
+      "closing": "Pojďme probrat váš konkrétní záměr.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/09/ladislav-1024x720.jpg",
+      "references": true,
+      "offers": [
+        "konzultace"
+      ]
+    },
+    "magazin": {
+      "title": "Magazín a Dogmata",
+      "headline": "Informace a názory z podnikatelské praxe.",
+      "intro": "Přečtěte si naše zkušenosti, analýzy a témata z marketingu, AI a podnikání.",
+      "action": "Navrhnout téma",
+      "section": "Nejnovější články",
+      "benefits": [],
+      "more": [
+        "fresh-business",
+        "data-a-pruzkumy"
+      ],
+      "closing": "Máte otázku nebo zajímavou zkušenost?",
+      "magazine": true
+    },
+    "odborne-setkani": {
+      "title": "Odborné setkání",
+      "headline": "Zkušenosti, které mají praktický přínos.",
+      "intro": "Chceme spojovat podnikatele nad konkrétními tématy. Informace o termínech zveřejníme, až budou potvrzené.",
+      "action": "Mám zájem o setkání",
+      "section": "Co vás zajímá",
+      "benefits": [
+        [
+          "Marketing a obchod",
+          "Jak získávat zákazníky a budovat vztahy."
+        ],
+        [
+          "Data a strategie",
+          "Jak dělat rozhodnutí na základě informací."
+        ],
+        [
+          "AI a automatizace",
+          "Jak zjednodušovat firemní procesy."
+        ]
+      ],
+      "more": [
+        "fresh-business",
+        "magazin"
+      ],
+      "closing": "Navrhněte téma nebo nám nechte kontakt."
+    },
+    "kontakt": {
+      "title": "Kontakt",
+      "headline": "Pojďme najít řešení pro vaše podnikání.",
+      "intro": "Popište nám, co řešíte. Může jít o data, získávání zákazníků, web, e-shop, automatizaci nebo spolupráci.",
+      "action": "Napsat nám",
+      "section": "Jak probíhá první kontakt",
+      "benefits": [
+        [
+          "Popíšete situaci",
+          "Stačí několik vět a případně odkaz na web."
+        ],
+        [
+          "Podíváme se na potřebu",
+          "Projdeme informace a ujasníme si skutečný problém."
+        ],
+        [
+          "Domluvíme další krok",
+          "Navrhneme řešení nebo specialistu podle potřeby."
+        ]
+      ],
+      "more": [
+        "sluzby",
+        "o-nas"
+      ],
+      "closing": "Zanechte nám kontakt a stručné zadání.",
+      "contact": true
+    }
+  }
+}

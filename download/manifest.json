@@ -1,15 +1,15 @@
 {
-  "version": "0.2.0-beta.1",
+  "version": "0.2.0-beta.2",
   "status": "testing-dev-only",
   "packages": [
     {
-      "file": "fresh-theme-0.2.0-beta.1.zip",
-      "sha256": "70c0e30fb946465b8ab99de6fb52ac1ec88b7660656b63d1ea1a91013e9f2bba",
+      "file": "fresh-theme-0.2.0-beta.2.zip",
+      "sha256": "931e1fc3a48317de190392770c3c726a5f6d000598fabfc3ea3225ccfe11057a",
       "required_file": "fresh-theme/style.css"
     },
     {
-      "file": "fresh-builder-0.2.0-beta.1.zip",
-      "sha256": "1eb636c7410ff963b2f44493fe35a4b2b1a38805c38e8561f6af9f558b737c6c",
+      "file": "fresh-builder-0.2.0-beta.2.zip",
+      "sha256": "5c06450109c6ec68c00b1c84a740561882db2f78161f5db7ad5e101cbe5dc86d",
       "required_file": "fresh-builder/fresh-builder.php"
     }
   ]

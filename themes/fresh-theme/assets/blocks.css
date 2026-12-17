@@ -1,0 +1,38 @@
+/* Generic content patterns; independent of the Fresh Crackers content pack. */
+.fresh-p0-page {--fresh-accent:var(--fc-color-primary,#9ec415);--fresh-pink:var(--fc-color-secondary,#e40058);--fresh-dark:#111315;--fresh-text:#252b27;--fresh-radius:18px;color:var(--fresh-text);font-size:16px;line-height:1.65}
+.fresh-p0-page *{box-sizing:border-box}
+.fresh-p0-page h1,.fresh-p0-page h2,.fresh-p0-page h3{line-height:1.2;letter-spacing:-.025em;margin:0 0 .65em;font-weight:700}
+.fresh-p0-page h1{font-size:clamp(34px,5vw,62px);max-width:920px}
+.fresh-p0-page h2{font-size:clamp(25px,3vw,38px)}
+.fresh-p0-page h3{font-size:21px}
+.fresh-p0-page p{margin:0 0 1.15em}
+.fresh-p0-hero,.fresh-p0-section{padding:clamp(24px,4.4vw,60px);border-radius:var(--fresh-radius);margin:0 0 26px;overflow:hidden}
+.fresh-p0-hero{position:relative;border-top:5px solid var(--fresh-accent)}
+.fresh-p0-hero>p{max-width:760px;font-size:clamp(16px,2vw,20px)}
+.fresh-p0-dark{background:var(--fresh-dark);color:#fff}
+.fresh-p0-dark>h1,.fresh-p0-dark>h2{color:#fff}
+.fresh-p0-dark>p{color:#e1e4e0}
+.fresh-p0-tint{background:#f4f6ed}
+.fresh-p0-accent{background:#e8efd2;border-left:5px solid var(--fresh-accent)}
+.fresh-p0-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0}
+.fresh-p0-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:24px;border:1px solid #e3e7df;border-radius:14px;background:#fff;color:#252b27}
+.fresh-p0-card h3{margin-top:0}
+.fresh-p0-card p{flex:1}
+.fresh-p0-page .wp-block-buttons{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 0}
+.fresh-p0-page .wp-block-button__link{display:inline-block;background:var(--fresh-accent);color:#171a10;border-radius:9px;font-weight:600;padding:12px 20px;text-decoration:none;line-height:1.4}
+.fresh-p0-page .wp-block-button__link:hover,.fresh-p0-page .wp-block-button__link:focus-visible{background:var(--fresh-pink);color:#fff}
+.fresh-p0-page .wp-block-buttons .wp-block-button:nth-child(2) .wp-block-button__link{background:transparent;color:inherit;border:1px solid currentColor}
+.fresh-p0-card .wp-block-button__link{background:#f1f3eb;padding:10px 14px}
+.fresh-p0-page .wp-block-image{margin:22px 0 0;width:100%}
+.fresh-p0-page .wp-block-image img{display:block;width:100%;height:auto;border-radius:12px}
+.fresh-p0-hero .wp-block-image img{max-height:340px;object-fit:cover}
+.fresh-p0-card .wp-block-image{margin:0 0 18px}
+.fresh-p0-card .wp-block-image img{aspect-ratio:16/10;object-fit:cover}
+.fresh-p0-page .woocommerce ul.products li.product{background:#fff;padding:18px;border:1px solid #e0e5d7;border-radius:14px;min-width:0}
+.fresh-p0-page .woocommerce ul.products li.product img{aspect-ratio:16/10;object-fit:cover;border-radius:9px}
+.fresh-p0-page .woocommerce ul.products li.product .woocommerce-loop-product__title{font-size:18px;line-height:1.35}
+.fresh-p0-page .woocommerce ul.products li.product .price{font-weight:700;font-size:19px;color:#303c18}
+.fresh-p0-page .woocommerce a.button{background:var(--fresh-accent);color:#171a10;border-radius:9px}
+.fresh-p0-page .wp-block-latest-posts.is-grid li{background:#fff;border:1px solid #e1e5df;padding:18px;border-radius:12px}
+@media(max-width:850px){.fresh-p0-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.fresh-p0-grid{grid-template-columns:minmax(0,1fr)}.fresh-p0-hero,.fresh-p0-section{padding:22px 18px;border-radius:12px}.fresh-p0-card{padding:18px}.fresh-p0-page .woocommerce ul.products[class*=columns-] li.product{float:none;width:100%;margin:0 0 14px}.fresh-p0-page .wp-block-latest-posts.is-grid li{width:100%;margin-right:0}}

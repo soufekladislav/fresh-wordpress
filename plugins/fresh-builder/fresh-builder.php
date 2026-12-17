@@ -2,12 +2,13 @@
 /**
  * Plugin Name: Fresh Builder – Fresh Crackers DEV
  * Description: První instalace obsahu a struktury Fresh Crackers na testovací WordPress.
- * Version: 0.2.0-beta.1
+ * Version: 0.2.0-beta.2
  * Requires at least: 6.4
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) { exit; }
-define('FRESH_BUILDER_VERSION', '0.2.0-beta.1');
+define('FRESH_BUILDER_VERSION', '0.2.0-beta.2');
+require_once __DIR__ . '/p0.php';
 function fb_site_data() {
     $data = json_decode(file_get_contents(__DIR__ . '/site-data.json'), true);
     return is_array($data) ? $data : [];
@@ -27,7 +28,7 @@ function fb_import_one($type, $item) {
     $id = wp_insert_post(['post_type'=>$type, 'post_name'=>$slug, 'post_title'=>sanitize_text_field($item['title']), 'post_content'=>$content, 'post_excerpt'=>fb_rewrite_links($item['excerpt'] ?? ''), 'post_status'=>'publish'], true);
     if (is_wp_error($id)) { return 'Nepodařilo se vytvořit: ' . $item['title']; }
     update_post_meta($id, '_fresh_builder_source_id', (int)($item['source_id'] ?? 0));
-    update_post_meta($id, '_fresh_builder_managed', '0.2.0-beta.1');
+    update_post_meta($id, '_fresh_builder_managed', '0.2.0-beta.2');
     $image = esc_url_raw($item['image'] ?? '');
     if ($image && in_array(wp_parse_url($image, PHP_URL_HOST), ['freshcrackers.cz','www.freshcrackers.cz'], true)) { update_post_meta($id, '_fresh_builder_image_url', $image); }
     $taxonomy = $type === 'product' ? 'product_cat' : ($type === 'post' ? 'category' : '');
@@ -115,14 +116,15 @@ function fb_admin_page() {
     echo '<div class="wrap"><h1>Fresh Builder – Fresh Crackers</h1><p>Testovací instalace připraví novou úvodní stránku, navigaci, ' . esc_html(count($site['pages'] ?? [])) . ' původních stránek, ' . esc_html(count($site['posts'] ?? [])) . ' článků a při aktivním WooCommerce také produkty. Zdrojem obrázků je veřejný produkční web.</p>';
     echo '<p>Fresh Community, Fresh Advisor a Fresh Benchmarks musí být nainstalovány a nastaveny samostatně. Produkční účty, zprávy, objednávky a přístupové údaje neobsahuje. Složité Elementor formuláře a šablony je nutné doplnit.</p>';
     if (!class_exists('WooCommerce')) { echo '<div class="notice notice-warning"><p>WooCommerce není aktivní; instalátor se pokusí stáhnout a aktivovat oficiální plugin. Pokud se to nepodaří, produkty přeskočí a akci lze zopakovat.</p></div>'; }
-    echo '<p><label><input id="fb-confirm" type="checkbox"> Potvrzuji, že jde o testovací web a mám zálohu.</label></p><button class="button button-primary" id="fb-install">Nainstalovat Fresh Crackers</button> <span id="fb-status" role="status" aria-live="polite"></span><div id="fb-log"></div></div>';
+    echo '<p><strong>P0:</strong> Aktualizace změní pouze spravované obsahové stránky a uloží jejich původní obsah. Nenahrazuje ruční stránky, produkty, účty ani objednávky. Pro registraci povolte vytváření účtů v nastavení WooCommerce (Účty a soukromí) a poté znovu aplikujte P0.</p>';
+    echo '<p><label><input id="fb-confirm" type="checkbox"> Potvrzuji, že jde o testovací web a mám zálohu.</label></p><button class="button button-primary" id="fb-install">Nainstalovat Fresh Crackers</button> <button class="button" id="fb-p0">Aktualizovat obchodní stránky P0</button> <span id="fb-status" role="status" aria-live="polite"></span><div id="fb-log"></div></div>';
     wp_enqueue_script('fresh-builder-install', plugin_dir_url(__FILE__) . 'install.js', ['jquery'], FRESH_BUILDER_VERSION, true);
     wp_localize_script('fresh-builder-install', 'freshBuilder', ['url'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('fb_install_site')]);
 }
 add_shortcode('fresh_builder_contact', function () {
     $state = isset($_GET['fb_contact']) ? sanitize_key(wp_unslash($_GET['fb_contact'])) : '';
     $notice = $state === 'ok' ? '<p>Vaši zprávu jsme předali k odeslání. Děkujeme.</p>' : ($state === 'error' ? '<p>Zprávu se nepodařilo odeslat. Zkontrolujte údaje a zkuste to znovu.</p>' : '');
-    return $notice . '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">' . wp_nonce_field('fb_contact', '_wpnonce', true, false) . '<input type="hidden" name="action" value="fb_contact"><p><label>Jméno<br><input type="text" name="name" required maxlength="120"></label></p><p><label>E-mail<br><input type="email" name="email" required maxlength="200"></label></p><p><label>Co pro vás můžeme udělat?<br><textarea name="message" required maxlength="4000" rows="6"></textarea></label></p><p><button class="fresh-button" type="submit">Odeslat zprávu</button></p></form>';
+    return $notice . '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">' . wp_nonce_field('fb_contact', '_wpnonce', true, false) . '<input type="hidden" name="action" value="fb_contact"><p><label>Jméno<br><input type="text" name="name" required maxlength="120"></label></p><p><label>E-mail<br><input type="email" name="email" required maxlength="200"></label></p><p><label>Co pro vás můžeme udělat?<br><textarea name="message" required maxlength="4000" rows="6"></textarea></label></p><p>Údaje použijeme ke zpracování vaší poptávky. <a href="' . esc_url(home_url('/ochrana-osobnich-udaju/')) . '">Ochrana osobních údajů</a>.</p><p><button class="fresh-button" type="submit">Odeslat zprávu</button></p></form>';
 });
 function fb_contact_submit() {
     $target = get_page_by_path('kontakt', OBJECT, 'page');
@@ -168,7 +170,7 @@ add_action('wp_ajax_fb_install_site', function () {
     $offset=isset($_POST['offset']) ? max(0, (int)$_POST['offset']) : 0;
     $types=['pages'=>'page','posts'=>'post','products'=>'product'];
     if ($phase === 'dependencies') { $notice=fb_prepare_woocommerce(); wp_send_json_success(['done'=>false,'phase'=>'pages','offset'=>0,'message'=>'Zkontrolovány závislosti.','warnings'=>$notice ? [$notice] : []]); }
-    if ($phase === 'structure') { fb_setup_structure($site); wp_send_json_success(['done'=>true,'message'=>'Hotovo. Zkontrolujte návazné pluginy a web.']); }
+    if ($phase === 'structure') { $new_site = !get_page_by_path('fresh-pilot', OBJECT, 'page'); fb_setup_structure($site); $warnings = $new_site ? fb_p0_apply() : []; wp_send_json_success(['done'=>true,'message'=>'Hotovo. Zkontrolujte návazné pluginy a web.','warnings'=>$warnings]); }
     if (!isset($types[$phase])) { wp_send_json_error(['message'=>'Neznámý krok.']); }
     $items=$site[$phase] ?? []; $warnings=[];
     if ($phase === 'products' && !class_exists('WooCommerce')) { $offset=count($items); $warnings[]='Produkty přeskočeny – WooCommerce není aktivní.'; }

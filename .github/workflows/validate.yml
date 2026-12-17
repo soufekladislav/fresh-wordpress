@@ -10,7 +10,7 @@ jobs:
       - name: JavaScript syntax
         run: node --check themes/fresh-theme/assets/menu.js && node --check plugins/fresh-builder/install.js
       - name: Package integrity
-        run: python3 tests/check_packages.py
+        run: python3 tests/check_packages.py && python3 tests/check_p0.py
   wordpress-smoke:
     runs-on: ubuntu-latest
     services:

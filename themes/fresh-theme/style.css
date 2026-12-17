@@ -1,6 +1,6 @@
 /*
 Theme Name: Fresh Theme
-Version: 0.2.0-beta.1
+Version: 0.2.0-beta.2
 Text Domain: fresh-theme
 Requires at least: 6.4
 Requires PHP: 7.4
@@ -9,3 +9,19 @@ body{margin:0;color:var(--fc-color-ink);font-family:var(--fc-font-family);line-h
 .fresh-card{text-decoration:none;display:block;background:#fff}.fresh-card p{margin-bottom:0;color:#435047}.fresh-card:hover,.fresh-card:focus-visible{border-color:var(--fc-color-primary);box-shadow:0 3px 14px #1a2e1717}.fresh-featured-image{width:100%;max-height:420px;object-fit:cover;border-radius:var(--fc-radius-card)}.fresh-section h2{margin-bottom:18px}.fresh-section{margin-bottom:32px}.fresh-main article:not(.fresh-card){max-width:920px;margin:0 auto 32px}.fresh-main article h1{line-height:1.2}.fresh-main img{max-width:100%;height:auto}.fresh-main article:not(.fresh-card)>p{line-height:1.7}
 .fresh-main input,.fresh-main textarea{font:inherit;box-sizing:border-box;width:min(100%,560px);padding:10px 12px;border:1px solid #aeb9aa;border-radius:var(--fc-radius-card)}.fresh-main button{cursor:pointer;border:0}
 .fresh-logo,.custom-logo{display:block;width:auto;max-width:180px;max-height:62px;object-fit:contain}.fresh-hero-image{display:block;width:100%;height:auto;max-height:300px;object-fit:cover;border-radius:var(--fc-radius-card)}
+
+/* Global shell and native shop */
+.fresh-wrap{width:min(1200px,calc(100% - 32px))}
+.fresh-main article.fresh-composed-page{max-width:none;margin:0 auto}
+.fresh-header{background:#111315;color:#fff;border-bottom:3px solid var(--fc-color-primary)}
+.fresh-menu a{font-weight:500;text-decoration:none}.fresh-menu a:hover,.fresh-menu .current-menu-item>a{color:var(--fc-color-primary)}
+.fresh-menu-toggle{background:var(--fc-color-primary);color:#111;padding:10px 16px;border:0;border-radius:8px;font:inherit}
+.fresh-menu ul{list-style:none;padding-left:14px}
+.fresh-footer{background:#111315;color:#eee}
+.fresh-main a:focus-visible,.fresh-header a:focus-visible,.fresh-main button:focus-visible{outline:2px solid var(--fc-color-secondary);outline-offset:3px}
+.woocommerce div.product .product_title{font-size:clamp(26px,4vw,44px)}
+.woocommerce div.product p.price,.woocommerce div.product span.price{color:#354510;font-weight:700}
+.woocommerce div.product .single_add_to_cart_button.button,.woocommerce a.button.alt,.woocommerce button.button.alt{background:var(--fc-color-primary);color:#171a10;border-radius:9px}
+.woocommerce div.product .single_add_to_cart_button.button:hover,.woocommerce a.button.alt:hover,.woocommerce button.button.alt:hover{background:var(--fc-color-secondary);color:white}
+.woocommerce div.product form.cart input.qty{width:5em}
+.fresh-main .woocommerce table{max-width:100%}
