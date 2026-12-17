@@ -21,5 +21,9 @@ assert_fc((int)get_option('page_on_front') > 0, 'home configured');
 foreach (['finance-a-dotace','ziskavani-zakazniku','data-a-pruzkumy','automatizace','online-podnikani','rozvoj-firmy','prilezitosti','magazin','vydelavejte-s-nami'] as $slug) { assert_fc((bool)get_page_by_path($slug), "missing $slug"); }
 assert_fc(strpos(do_shortcode('[fresh_builder_home]'), 'Magazín a Dogmata') !== false, 'home sections');
 assert_fc(shortcode_exists('fresh_builder_magazine'), 'magazine shortcode');
+assert_fc(shortcode_exists('fresh_builder_contact'), 'contact shortcode');
+assert_fc(strpos(do_shortcode('[fresh_builder_contact]'), 'fb_contact') !== false, 'contact form');
+assert_fc(strpos(get_page_by_path('kontakt')->post_content, '[fresh_builder_contact]') !== false, 'contact on page');
+assert_fc(fb_prepare_woocommerce() === '', 'active WooCommerce reused');
 assert_fc($products1 >= 20, 'products imported when WooCommerce active');
 echo "OK: install data, navigation, WooCommerce products and idempotence\n";

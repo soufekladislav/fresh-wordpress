@@ -23,6 +23,7 @@ function fb_import_one($type, $item) {
     $existing = get_page_by_path($slug, OBJECT, $type);
     if ($existing) { return ''; }
     $content = fb_rewrite_links($item['content'] ?? '');
+    if ($type === 'page' && $slug === 'kontakt') { $content .= "\n[fresh_builder_contact]"; }
     $id = wp_insert_post(['post_type'=>$type, 'post_name'=>$slug, 'post_title'=>sanitize_text_field($item['title']), 'post_content'=>$content, 'post_excerpt'=>fb_rewrite_links($item['excerpt'] ?? ''), 'post_status'=>'publish'], true);
     if (is_wp_error($id)) { return 'Nepodařilo se vytvořit: ' . $item['title']; }
     update_post_meta($id, '_fresh_builder_source_id', (int)($item['source_id'] ?? 0));
@@ -117,6 +118,28 @@ function fb_admin_page() {
     wp_enqueue_script('fresh-builder-install', plugin_dir_url(__FILE__) . 'install.js', ['jquery'], FRESH_BUILDER_VERSION, true);
     wp_localize_script('fresh-builder-install', 'freshBuilder', ['url'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('fb_install_site')]);
 }
+add_shortcode('fresh_builder_contact', function () {
+    $state = isset($_GET['fb_contact']) ? sanitize_key(wp_unslash($_GET['fb_contact'])) : '';
+    $notice = $state === 'ok' ? '<p>Vaši zprávu jsme předali k odeslání. Děkujeme.</p>' : ($state === 'error' ? '<p>Zprávu se nepodařilo odeslat. Zkontrolujte údaje a zkuste to znovu.</p>' : '');
+    return $notice . '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">' . wp_nonce_field('fb_contact', '_wpnonce', true, false) . '<input type="hidden" name="action" value="fb_contact"><p><label>Jméno<br><input type="text" name="name" required maxlength="120"></label></p><p><label>E-mail<br><input type="email" name="email" required maxlength="200"></label></p><p><label>Co pro vás můžeme udělat?<br><textarea name="message" required maxlength="4000" rows="6"></textarea></label></p><p><button class="fresh-button" type="submit">Odeslat zprávu</button></p></form>';
+});
+function fb_contact_submit() {
+    $target = get_page_by_path('kontakt', OBJECT, 'page');
+    $redirect = $target ? get_permalink($target) : home_url('/');
+    if (!isset($_POST['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'fb_contact')) { wp_safe_redirect(add_query_arg('fb_contact','error',$redirect)); exit; }
+    $name = sanitize_text_field(wp_unslash($_POST['name'] ?? ''));
+    $email = sanitize_email(wp_unslash($_POST['email'] ?? ''));
+    $message = sanitize_textarea_field(wp_unslash($_POST['message'] ?? ''));
+    if (!$name || !is_email($email) || !$message || strlen($message) > 16000) { wp_safe_redirect(add_query_arg('fb_contact','error',$redirect)); exit; }
+    $ip = sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'] ?? ''));
+    $rate_key = 'fb_contact_' . hash_hmac('sha256', $ip, wp_salt('nonce'));
+    if (get_transient($rate_key)) { wp_safe_redirect(add_query_arg('fb_contact','error',$redirect)); exit; }
+    set_transient($rate_key, 1, MINUTE_IN_SECONDS);
+    $sent = wp_mail(get_option('admin_email'), 'Poptávka z webu Fresh Crackers', "Jméno: $name\nE-mail: $email\n\n$message", ['Reply-To: ' . $email]);
+    wp_safe_redirect(add_query_arg('fb_contact', $sent ? 'ok' : 'error', $redirect)); exit;
+}
+add_action('admin_post_fb_contact', 'fb_contact_submit');
+add_action('admin_post_nopriv_fb_contact', 'fb_contact_submit');
 function fb_prepare_woocommerce() {
     if (class_exists('WooCommerce')) { return ''; }
     if (!current_user_can('install_plugins') || !current_user_can('activate_plugins')) { return 'WooCommerce nelze nainstalovat: chybí oprávnění.'; }
