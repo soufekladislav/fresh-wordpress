@@ -112,10 +112,29 @@ function fb_admin_page() {
     $site=fb_site_data();
     echo '<div class="wrap"><h1>Fresh Builder – Fresh Crackers</h1><p>Testovací instalace připraví novou úvodní stránku, navigaci, ' . esc_html(count($site['pages'] ?? [])) . ' původních stránek, ' . esc_html(count($site['posts'] ?? [])) . ' článků a při aktivním WooCommerce také produkty. Zdrojem obrázků je veřejný produkční web.</p>';
     echo '<p>Fresh Community, Fresh Advisor a Fresh Benchmarks musí být nainstalovány a nastaveny samostatně. Produkční účty, zprávy, objednávky a přístupové údaje neobsahuje. Složité Elementor formuláře a šablony je nutné doplnit.</p>';
-    if (!class_exists('WooCommerce')) { echo '<div class="notice notice-warning"><p>WooCommerce není aktivní: produkty budou přeskočeny. Po jeho instalaci lze akci zopakovat.</p></div>'; }
+    if (!class_exists('WooCommerce')) { echo '<div class="notice notice-warning"><p>WooCommerce není aktivní; instalátor se pokusí stáhnout a aktivovat oficiální plugin. Pokud se to nepodaří, produkty přeskočí a akci lze zopakovat.</p></div>'; }
     echo '<p><label><input id="fb-confirm" type="checkbox"> Potvrzuji, že jde o testovací web a mám zálohu.</label></p><button class="button button-primary" id="fb-install">Nainstalovat Fresh Crackers</button> <span id="fb-status" role="status" aria-live="polite"></span><div id="fb-log"></div></div>';
     wp_enqueue_script('fresh-builder-install', plugin_dir_url(__FILE__) . 'install.js', ['jquery'], FRESH_BUILDER_VERSION, true);
     wp_localize_script('fresh-builder-install', 'freshBuilder', ['url'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('fb_install_site')]);
+}
+function fb_prepare_woocommerce() {
+    if (class_exists('WooCommerce')) { return ''; }
+    if (!current_user_can('install_plugins') || !current_user_can('activate_plugins')) { return 'WooCommerce nelze nainstalovat: chybí oprávnění.'; }
+    require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    require_once ABSPATH . 'wp-admin/includes/file.php';
+    require_once ABSPATH . 'wp-admin/includes/misc.php';
+    require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+    if (!file_exists(WP_PLUGIN_DIR . '/woocommerce/woocommerce.php')) {
+        require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+        $info = plugins_api('plugin_information', ['slug'=>'woocommerce', 'fields'=>['sections'=>false]]);
+        if (is_wp_error($info) || empty($info->download_link)) { return 'WooCommerce se nepodařilo stáhnout z WordPress.org.'; }
+        $upgrader = new Plugin_Upgrader(new WP_Ajax_Upgrader_Skin());
+        $result = $upgrader->install($info->download_link);
+        if (is_wp_error($result) || !$result) { return 'WooCommerce se nepodařilo nainstalovat; nainstalujte jej a opakujte instalaci.'; }
+    }
+    $active = activate_plugin('woocommerce/woocommerce.php');
+    if (is_wp_error($active)) { return 'WooCommerce se nepodařilo aktivovat: ' . $active->get_error_message(); }
+    return 'WooCommerce byl připraven; produkty se importují v dalším kroku.';
 }
 add_action('wp_ajax_fb_install_site', function () {
     if (!current_user_can('manage_options')) { wp_send_json_error(['message'=>'Nedostatečné oprávnění.'], 403); }
@@ -124,6 +143,7 @@ add_action('wp_ajax_fb_install_site', function () {
     $phase=isset($_POST['phase']) ? sanitize_key(wp_unslash($_POST['phase'])) : 'pages';
     $offset=isset($_POST['offset']) ? max(0, (int)$_POST['offset']) : 0;
     $types=['pages'=>'page','posts'=>'post','products'=>'product'];
+    if ($phase === 'dependencies') { $notice=fb_prepare_woocommerce(); wp_send_json_success(['done'=>false,'phase'=>'pages','offset'=>0,'message'=>'Zkontrolovány závislosti.','warnings'=>$notice ? [$notice] : []]); }
     if ($phase === 'structure') { fb_setup_structure($site); wp_send_json_success(['done'=>true,'message'=>'Hotovo. Zkontrolujte návazné pluginy a web.']); }
     if (!isset($types[$phase])) { wp_send_json_error(['message'=>'Neznámý krok.']); }
     $items=$site[$phase] ?? []; $warnings=[];

@@ -9,7 +9,7 @@
     },
     {
       "file": "fresh-builder-0.2.0-beta.1.zip",
-      "sha256": "99ad6910c0944c467dd2eea18aac1f44975fa87d762615273bbcc3a23ef788e1",
+      "sha256": "80fa039278ab958a741e31a6bacd13997efcde01493d4963af2df7a201822129",
       "required_file": "fresh-builder/fresh-builder.php"
     }
   ]

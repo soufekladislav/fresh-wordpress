@@ -39,7 +39,7 @@ jobs:
           cp -r themes/fresh-theme /tmp/fresh-wp/wp-content/themes/
           cp -r plugins/fresh-builder /tmp/fresh-wp/wp-content/plugins/
           /tmp/wp theme activate fresh-theme --path=/tmp/fresh-wp
-          /tmp/wp plugin install woocommerce --activate --path=/tmp/fresh-wp
           /tmp/wp plugin activate fresh-builder --path=/tmp/fresh-wp
+          /tmp/wp plugin install woocommerce --activate --path=/tmp/fresh-wp
       - name: Test real WordPress import and repeat
         run: /tmp/wp eval-file tests/wp-smoke.php --path=/tmp/fresh-wp
