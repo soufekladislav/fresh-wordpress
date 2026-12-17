@@ -1,13 +1,45 @@
-name: Validate pilot packages
+name: Validate Fresh Crackers DEV
 on: [push, pull_request]
 jobs:
-  verify:
+  syntax-and-package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: PHP syntax
-        run: find themes plugins -name '*.php' -print0 | xargs -0 -r -n1 php -l
+        run: find themes plugins tests -name '*.php' -print0 | xargs -0 -r -n1 php -l
       - name: JavaScript syntax
-        run: node --check themes/fresh-theme/assets/menu.js
+        run: node --check themes/fresh-theme/assets/menu.js && node --check plugins/fresh-builder/install.js
       - name: Package integrity
         run: python3 tests/check_packages.py
+  wordpress-smoke:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: wordpress
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -proot"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install disposable WordPress and WooCommerce
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /tmp/wp
+          chmod +x /tmp/wp
+          mkdir /tmp/fresh-wp
+          /tmp/wp core download --path=/tmp/fresh-wp --quiet
+          /tmp/wp config create --path=/tmp/fresh-wp --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1 --skip-check --quiet
+          /tmp/wp core install --path=/tmp/fresh-wp --url=http://localhost --title=Test --admin_user=admin --admin_password='test-only-password' --admin_email=test@example.org --skip-email
+          cp -r themes/fresh-theme /tmp/fresh-wp/wp-content/themes/
+          cp -r plugins/fresh-builder /tmp/fresh-wp/wp-content/plugins/
+          /tmp/wp theme activate fresh-theme --path=/tmp/fresh-wp
+          /tmp/wp plugin install woocommerce --activate --path=/tmp/fresh-wp
+          /tmp/wp plugin activate fresh-builder --path=/tmp/fresh-wp
+      - name: Test real WordPress import and repeat
+        run: /tmp/wp eval-file tests/wp-smoke.php --path=/tmp/fresh-wp

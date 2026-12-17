@@ -1,52 +1,134 @@
 <?php
 /**
- * Plugin Name: Fresh Builder – pilot pro DEV
- * Description: První instalační návrh Fresh Crackers pro čistý testovací WordPress.
- * Version: 0.1.0-alpha.1
+ * Plugin Name: Fresh Builder – Fresh Crackers DEV
+ * Description: První instalace obsahu a struktury Fresh Crackers na testovací WordPress.
+ * Version: 0.2.0-beta.1
  * Requires at least: 6.4
  * Requires PHP: 7.4
- * Text Domain: fresh-builder
  */
 if (!defined('ABSPATH')) { exit; }
-define('FRESH_BUILDER_VERSION', '0.1.0-alpha.1');
-
-function fb_shortcode_exists() { return shortcode_exists('ar_live'); }
-add_action('admin_menu', function () { add_management_page('Fresh Builder – pilot', 'Fresh Builder – pilot', 'manage_options', 'fresh-builder', 'fb_admin_page'); });
-function fb_admin_page() {
-    if (!current_user_can('manage_options')) { wp_die('Nedostatečné oprávnění.'); }
-    $result = get_transient('fb_pilot_result_' . get_current_user_id());
-    delete_transient('fb_pilot_result_' . get_current_user_id());
-    echo '<div class="wrap"><h1>Fresh Builder – pilot pro DEV</h1><p>Tento prototyp vytvoří testovací úvodní stránku. Pro komunitní stránky použijte průvodce Fresh Community. Neimportuje produkční data, produkty, obsah Elementoru ani obrázky. Není určen pro produkci.</p>';
-    if (is_array($result)) { echo '<div class="notice notice-info"><p>' . esc_html(implode(' ', $result)) . '</p></div>'; }
-    echo '<h2>Kontrola</h2><ul><li>Šablona Fresh Theme: ' . esc_html(get_template() === 'fresh-theme' ? 'aktivní' : 'není aktivní') . '</li><li>Fresh Community: ' . esc_html(fb_shortcode_exists() ? 'zjištěna' : 'chybí – komunitu nainstalujte samostatně') . '</li></ul>';
-    echo '<p>Instalace nevypíná Elementor, neaktivuje šablonu a existující stránky ani menu nepřepisuje. Nezakládá objednávky ani uživatele.</p><form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
-    wp_nonce_field('fb_run_pilot'); echo '<input type="hidden" name="action" value="fb_run_pilot"><label><input type="checkbox" name="dev_confirm" value="1" required> Potvrzuji, že jde o testovací web.</label><p><button class="button button-primary">Připravit pilot</button></p></form></div>';
+define('FRESH_BUILDER_VERSION', '0.2.0-beta.1');
+function fb_site_data() {
+    $data = json_decode(file_get_contents(__DIR__ . '/site-data.json'), true);
+    return is_array($data) ? $data : [];
 }
-add_action('admin_post_fb_run_pilot', function () {
-    if (!current_user_can('manage_options')) { wp_die('Nedostatečné oprávnění.'); }
-    check_admin_referer('fb_run_pilot');
-    if (empty($_POST['dev_confirm'])) { wp_die('Potvrďte testovací web.'); }
-    $messages = [];
+function fb_rewrite_links($html) {
+    return preg_replace_callback('~https?://(?:www\\.)?freshcrackers\\.cz/([^"\\s<>]*)~i', function ($m) {
+        return strpos($m[1], 'wp-content/') === 0 ? $m[0] : home_url('/') . $m[1];
+    }, $html);
+}
+function fb_import_one($type, $item) {
+    $slug = sanitize_title($item['slug']);
+    if (!$slug || empty($item['title'])) { return 'Přeskočen záznam bez názvu nebo adresy.'; }
+    $existing = get_page_by_path($slug, OBJECT, $type);
+    if ($existing) { return ''; }
+    $content = fb_rewrite_links($item['content'] ?? '');
+    $id = wp_insert_post(['post_type'=>$type, 'post_name'=>$slug, 'post_title'=>sanitize_text_field($item['title']), 'post_content'=>$content, 'post_excerpt'=>fb_rewrite_links($item['excerpt'] ?? ''), 'post_status'=>'publish'], true);
+    if (is_wp_error($id)) { return 'Nepodařilo se vytvořit: ' . $item['title']; }
+    update_post_meta($id, '_fresh_builder_source_id', (int)($item['source_id'] ?? 0));
+    update_post_meta($id, '_fresh_builder_managed', '0.2.0-beta.1');
+    $image = esc_url_raw($item['image'] ?? '');
+    if ($image && in_array(wp_parse_url($image, PHP_URL_HOST), ['freshcrackers.cz','www.freshcrackers.cz'], true)) { update_post_meta($id, '_fresh_builder_image_url', $image); }
+    $taxonomy = $type === 'product' ? 'product_cat' : ($type === 'post' ? 'category' : '');
+    if ($taxonomy && taxonomy_exists($taxonomy)) {
+        $ids=[];
+        foreach ($item['categories'] ?? [] as $cat) {
+            $term = term_exists(sanitize_title($cat['slug']), $taxonomy);
+            if (!$term) { $term = wp_insert_term(sanitize_text_field($cat['name']), $taxonomy, ['slug'=>sanitize_title($cat['slug'])]); }
+            if (!is_wp_error($term) && $term) { $ids[] = (int)(is_array($term) ? $term['term_id'] : $term); }
+        }
+        if ($ids) { wp_set_object_terms($id, $ids, $taxonomy); }
+    }
+    if ($type === 'product') {
+        wp_set_object_terms($id, 'simple', 'product_type');
+        update_post_meta($id, '_regular_price', wc_format_decimal($item['regular_price'] ?? ''));
+        update_post_meta($id, '_sale_price', wc_format_decimal($item['sale_price'] ?? ''));
+        $price = ($item['sale_price'] ?? '') !== '' ? $item['sale_price'] : ($item['regular_price'] ?? '');
+        update_post_meta($id, '_price', wc_format_decimal($price));
+        update_post_meta($id, '_virtual', 'yes');
+        update_post_meta($id, '_stock_status', 'instock');
+        if (!empty($item['sku']) && !wc_get_product_id_by_sku($item['sku'])) { update_post_meta($id, '_sku', sanitize_text_field($item['sku'])); }
+        if (function_exists('wc_delete_product_transients')) { wc_delete_product_transients($id); }
+    }
+    return '';
+}
+function fb_create_page($slug, $title, $content) {
+    $page = get_page_by_path($slug, OBJECT, 'page');
+    if ($page) { return (int)$page->ID; }
+    $id = wp_insert_post(['post_type'=>'page','post_name'=>$slug,'post_title'=>$title,'post_content'=>$content,'post_status'=>'publish'], true);
+    if (is_wp_error($id)) { return 0; }
+    update_post_meta($id, '_fresh_builder_managed', FRESH_BUILDER_VERSION);
+    return (int)$id;
+}
+function fb_setup_structure($site) {
+    foreach ($site['landing'] as $page) {
+        $html = '<p>' . esc_html($page['intro']) . '</p><ul>';
+        foreach ($page['links'] as $link) { $html .= '<li><a href="' . esc_url(home_url('/' . $link['slug'] . '/')) . '">' . esc_html($link['title']) . '</a></li>'; }
+        fb_create_page($page['slug'], $page['title'], $html . '</ul>');
+    }
     $home = get_page_by_path('fresh-pilot', OBJECT, 'page');
-    if (!$home) {
-        $id = wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_name'=>'fresh-pilot','post_title'=>'Fresh Crackers – pilot','post_content'=>'[fresh_builder_home]'], true);
-        if (is_wp_error($id)) { $messages[] = 'Úvodní stránku se nepodařilo vytvořit.'; }
-        else { $home = get_post($id); update_post_meta($id, '_fresh_builder_pilot', '1'); $messages[] = 'Vytvořena pilotní stránka.'; }
-    } elseif (get_post_meta($home->ID, '_fresh_builder_pilot', true) !== '1') { $home = null; $messages[] = 'Adresa fresh-pilot už existuje; ponechána beze změny.'; }
-    else { $messages[] = 'Pilotní stránka již existuje.'; }
-    if ($home && (int) get_option('page_on_front') === 0) { update_option('show_on_front', 'page'); update_option('page_on_front', $home->ID); $messages[] = 'Pilot nastaven jako úvodní stránka.'; }
-    elseif ($home && (int) get_option('page_on_front') !== (int) $home->ID) { $messages[] = 'Existující úvodní stránka ponechána.'; }
-    $messages[] = 'Komunitní stránky spravuje průvodce Fresh Community.';
-    set_transient('fb_pilot_result_' . get_current_user_id(), $messages, MINUTE_IN_SECONDS);
-    wp_safe_redirect(admin_url('tools.php?page=fresh-builder')); exit;
+    $home_id = $home ? (int)$home->ID : fb_create_page('fresh-pilot', 'Domů', '[fresh_builder_home]');
+    if (!$home || get_post_meta($home_id, '_fresh_builder_pilot', true) === '1' || get_post_meta($home_id, '_fresh_builder_managed', true)) {
+        if ((int)get_option('page_on_front') === 0 || (int)get_option('page_on_front') === $home_id) { update_option('show_on_front', 'page'); update_option('page_on_front', $home_id); }
+    }
+    $magazine = fb_create_page('magazin', 'Magazín a Dogmata', '[fresh_builder_magazine]');
+    $locations = get_theme_mod('nav_menu_locations', []);
+    if (empty($locations['primary'])) {
+        $menu = wp_get_nav_menu_object('Fresh Crackers – hlavní');
+        $menu_id = $menu ? (int)$menu->term_id : wp_create_nav_menu('Fresh Crackers – hlavní');
+        if (!is_wp_error($menu_id)) {
+            $items = wp_get_nav_menu_items($menu_id); $targets = [];
+            foreach ($items ?: [] as $item) { $targets[] = (int)$item->object_id; }
+            foreach (['sluzby'=>'Podnikání', 'fresh-business'=>'Fresh Business', 'prilezitosti'=>'Příležitosti', 'magazin'=>'Magazín', 'nastroje'=>'Nástroje'] as $slug=>$label) {
+                $page = get_page_by_path($slug, OBJECT, 'page');
+                if ($page && !in_array((int)$page->ID, $targets, true)) { wp_update_nav_menu_item($menu_id, 0, ['menu-item-title'=>$label,'menu-item-object'=>'page','menu-item-object-id'=>$page->ID,'menu-item-type'=>'post_type','menu-item-status'=>'publish']); }
+            }
+            $locations['primary']=$menu_id; set_theme_mod('nav_menu_locations', $locations);
+        }
+    }
+}
+function fb_home_link($slug, $label, $description = '') {
+    $p = get_page_by_path($slug, OBJECT, 'page');
+    if (!$p || $p->post_status !== 'publish') { return ''; }
+    return '<a class="fresh-card" href="' . esc_url(get_permalink($p)) . '"><strong>' . esc_html($label) . '</strong><p>' . esc_html($description) . '</p></a>';
+}
+add_shortcode('fresh_builder_magazine', function () {
+    $posts=get_posts(['numberposts'=>24,'post_status'=>'publish']); $out='<div class="fresh-grid">';
+    foreach ($posts as $post) { $out.='<article class="fresh-card"><h2><a href="'.esc_url(get_permalink($post)).'">'.esc_html(get_the_title($post)).'</a></h2><p>'.esc_html(wp_trim_words(wp_strip_all_tags($post->post_content),22)).'</p></article>'; }
+    return $out.'</div>';
 });
 add_shortcode('fresh_builder_home', function () {
-    $out = '<section class="fresh-hero"><h1>Podnikejme společně.</h1><p>Informace, zkušenosti a kontakty pro vaše podnikání.</p>';
-    if (shortcode_exists('fresh_advisor_button')) { $out .= do_shortcode('[fresh_advisor_button]'); }
-    $out .= '</section><section class="fresh-section"><h2>Co právě řešíte?</h2><div class="fresh-grid">';
-    foreach (['Získávání zákazníků','Data a průzkumy','Automatizace','Online podnikání','Finance a dotace','Rozvoj firmy'] as $label) { $out .= '<div class="fresh-card"><strong>' . esc_html($label) . '</strong></div>'; }
-    $out .= '</div></section><section class="fresh-section"><h2>Fresh Business</h2><p>Propojujeme podnikatele, informace a zkušenosti.</p>';
-    $page = get_page_by_path('komunita', OBJECT, 'page');
-    if ($page && fb_shortcode_exists()) { $out .= '<a class="fresh-button" href="' . esc_url(get_permalink($page)) . '">Otevřít komunitu</a>'; }
-    return $out . '</section>';
+    $out='<section class="fresh-hero"><h1>Podnikejme společně.</h1><p>Informace, zkušenosti, kontakty a nástroje pro vaše podnikání.</p>';
+    if (shortcode_exists('fresh_advisor_button')) { $out.=do_shortcode('[fresh_advisor_button]'); }
+    $out.='</section><section class="fresh-section"><h2>S čím vám můžeme pomoci?</h2><div class="fresh-grid">';
+    foreach ([['finance-a-dotace','Dotace a finance','Možnosti financování podnikání.'],['ziskavani-zakazniku','Získávání zákazníků','Marketing a obchodní příležitosti.'],['data-a-pruzkumy','Data a průzkumy','Informace pro lepší rozhodnutí.'],['automatizace','Automatizace','Ušetřete čas při každodenní práci.'],['online-podnikani','Online podnikání','Web, obsah a obchod.'],['rozvoj-firmy','Rozvoj firmy','Strategie a další krok vašeho podnikání.']] as $x) { $out.=fb_home_link($x[0],$x[1],$x[2]); }
+    $out.='</div></section><section class="fresh-section"><h2>Podnikáme společně</h2><div class="fresh-grid">';
+    foreach ([['fresh-business','Fresh Business','Podnikatelé, zkušenosti a spolupráce.'],['prilezitosti','Obchodní příležitosti','Propojení pro podnikání.'],['marketingova-kalkulacka','Dotazníky a průzkumy','Zapojte se a získejte informace.'],['magazin','Magazín a Dogmata','Názory a články pro podnikatele.'],['vydelavejte-s-nami','Vydělávejte s námi','Doporučování a partnerská spolupráce.']] as $x) { $out.=fb_home_link($x[0],$x[1],$x[2]); }
+    return $out.'</div></section>';
+});
+add_action('admin_menu', function () { add_management_page('Fresh Builder', 'Fresh Builder', 'manage_options', 'fresh-builder', 'fb_admin_page'); });
+function fb_admin_page() {
+    if (!current_user_can('manage_options')) { wp_die('Nedostatečné oprávnění.'); }
+    $site=fb_site_data();
+    echo '<div class="wrap"><h1>Fresh Builder – Fresh Crackers</h1><p>Testovací instalace připraví novou úvodní stránku, navigaci, ' . esc_html(count($site['pages'] ?? [])) . ' původních stránek, ' . esc_html(count($site['posts'] ?? [])) . ' článků a při aktivním WooCommerce také produkty. Zdrojem obrázků je veřejný produkční web.</p>';
+    echo '<p>Fresh Community, Fresh Advisor a Fresh Benchmarks musí být nainstalovány a nastaveny samostatně. Produkční účty, zprávy, objednávky a přístupové údaje neobsahuje. Složité Elementor formuláře a šablony je nutné doplnit.</p>';
+    if (!class_exists('WooCommerce')) { echo '<div class="notice notice-warning"><p>WooCommerce není aktivní: produkty budou přeskočeny. Po jeho instalaci lze akci zopakovat.</p></div>'; }
+    echo '<p><label><input id="fb-confirm" type="checkbox"> Potvrzuji, že jde o testovací web a mám zálohu.</label></p><button class="button button-primary" id="fb-install">Nainstalovat Fresh Crackers</button> <span id="fb-status" role="status" aria-live="polite"></span><div id="fb-log"></div></div>';
+    wp_enqueue_script('fresh-builder-install', plugin_dir_url(__FILE__) . 'install.js', ['jquery'], FRESH_BUILDER_VERSION, true);
+    wp_localize_script('fresh-builder-install', 'freshBuilder', ['url'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('fb_install_site')]);
+}
+add_action('wp_ajax_fb_install_site', function () {
+    if (!current_user_can('manage_options')) { wp_send_json_error(['message'=>'Nedostatečné oprávnění.'], 403); }
+    check_ajax_referer('fb_install_site','nonce');
+    $site=fb_site_data(); if (empty($site['landing'])) { wp_send_json_error(['message'=>'Chybí obsahový balíček.']); }
+    $phase=isset($_POST['phase']) ? sanitize_key(wp_unslash($_POST['phase'])) : 'pages';
+    $offset=isset($_POST['offset']) ? max(0, (int)$_POST['offset']) : 0;
+    $types=['pages'=>'page','posts'=>'post','products'=>'product'];
+    if ($phase === 'structure') { fb_setup_structure($site); wp_send_json_success(['done'=>true,'message'=>'Hotovo. Zkontrolujte návazné pluginy a web.']); }
+    if (!isset($types[$phase])) { wp_send_json_error(['message'=>'Neznámý krok.']); }
+    $items=$site[$phase] ?? []; $warnings=[];
+    if ($phase === 'products' && !class_exists('WooCommerce')) { $offset=count($items); $warnings[]='Produkty přeskočeny – WooCommerce není aktivní.'; }
+    else { foreach (array_slice($items,$offset,8) as $item) { $warning=fb_import_one($types[$phase],$item); if ($warning) { $warnings[]=$warning; } } $offset+=8; }
+    $next=$phase; if ($offset>=count($items)) { $offset=0; $next=$phase==='pages'?'posts':($phase==='posts'?'products':'structure'); }
+    wp_send_json_success(['done'=>false,'phase'=>$next,'offset'=>$offset,'message'=>'Zpracováno: '.$phase,'warnings'=>$warnings]);
 });

@@ -1,0 +1,25 @@
+<?php
+// This runs inside a disposable WP install on GitHub Actions, never production.
+function assert_fc($condition, $message) { if (!$condition) { fwrite(STDERR, "FAIL: $message\n"); exit(1); } }
+$site = fb_site_data();
+assert_fc(count($site['pages']) >= 20 && count($site['posts']) >= 20, 'source content present');
+$collision = wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_name'=>'weby','post_title'=>'Manuální stránka','post_content'=>'Neměnit']);
+assert_fc(!is_wp_error($collision), 'setup collision');
+foreach (['pages'=>'page','posts'=>'post','products'=>'product'] as $phase => $type) {
+    foreach ($site[$phase] as $entry) { assert_fc(fb_import_one($type, $entry) === '', "import $type"); }
+}
+fb_setup_structure($site);
+$count1 = wp_count_posts('page')->publish;
+$products1 = wp_count_posts('product')->publish;
+foreach ($site['pages'] as $entry) { fb_import_one('page', $entry); }
+foreach ($site['products'] as $entry) { fb_import_one('product', $entry); }
+fb_setup_structure($site);
+assert_fc($count1 === wp_count_posts('page')->publish, 'rerun page idempotence');
+assert_fc($products1 === wp_count_posts('product')->publish, 'rerun product idempotence');
+assert_fc(get_post($collision)->post_content === 'Neměnit', 'existing page preserved');
+assert_fc((int)get_option('page_on_front') > 0, 'home configured');
+foreach (['finance-a-dotace','ziskavani-zakazniku','data-a-pruzkumy','automatizace','online-podnikani','rozvoj-firmy','prilezitosti','magazin','vydelavejte-s-nami'] as $slug) { assert_fc((bool)get_page_by_path($slug), "missing $slug"); }
+assert_fc(strpos(do_shortcode('[fresh_builder_home]'), 'Magazín a Dogmata') !== false, 'home sections');
+assert_fc(shortcode_exists('fresh_builder_magazine'), 'magazine shortcode');
+assert_fc($products1 >= 20, 'products imported when WooCommerce active');
+echo "OK: install data, navigation, WooCommerce products and idempotence\n";
