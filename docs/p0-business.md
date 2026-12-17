@@ -1,4 +1,4 @@
-# Fresh Crackers na míru – 0.2.0-beta.3 (DEV)
+# Fresh Crackers na míru – 0.2.0-beta.4 (DEV)
 
 Aktualizujte **Fresh Theme i Fresh Builder** ze složky download. V administraci **Nástroje → Fresh Builder** zkontrolujte seznam stránek, potvrďte zálohu a klikněte na **Aplikovat nový Fresh Crackers**. Krok je záměrný: samotná aktualizace souborů pluginu nemění obsah v databázi WordPressu. První instalaci použijte pouze na prázdném webu.
 

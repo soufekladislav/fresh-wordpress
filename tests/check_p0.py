@@ -7,7 +7,7 @@ p0 = json.loads((plugin/'packages/freshcrackers/p0.json').read_text())
 pages = p0['pages']
 known = set(pages) | {p['slug'] for p in data['pages']} | {p['slug'] for p in data['landing']}
 products = {p['slug'] for p in data['products']}
-assert p0['version'] == '0.2.0-beta.3'
+assert p0['version'] == '0.2.0-beta.4'
 assert len(pages) >= 20
 for slug, page in pages.items():
     for key in ('title','headline','intro','action','section','closing'):

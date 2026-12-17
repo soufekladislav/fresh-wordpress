@@ -203,7 +203,16 @@ function fb_p0_apply($selection = null) {
         $id = wp_update_post(wp_slash(['ID'=>$page->ID,'post_title'=>$new_title,'post_content'=>$html]), true);
         if (is_wp_error($id) || !$id) { $messages[] = 'CHYBA při aktualizaci: ' . $slug; continue; }
         // Keep Elementor data intact, switch the selected page to native WP rendering.
-        if ($elementor) { delete_post_meta($id, '_elementor_edit_mode'); update_post_meta($id, '_wp_page_template', 'default'); }
+        if ($elementor) {
+            // Set the native mode explicitly rather than relying on absence of metadata.
+            update_post_meta($id, '_elementor_edit_mode', '');
+            update_post_meta($id, '_wp_page_template', 'default');
+            wp_cache_delete($id, 'post_meta');
+            if (get_post_meta($id, '_elementor_edit_mode', true) === 'builder') {
+                $messages[] = 'CHYBA: režim Elementor zůstal aktivní na stránce ' . $slug;
+                continue;
+            }
+        }
         update_post_meta($id, '_fb_p0_hash', hash('sha256', get_post($id)->post_content));
         update_post_meta($id, '_fresh_builder_managed', FRESH_BUILDER_VERSION);
         if ($slug === 'fresh-pilot' && (int)get_option('page_on_front') === 0) { update_option('show_on_front','page'); update_option('page_on_front',$id); }

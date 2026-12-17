@@ -2,12 +2,12 @@
 /**
  * Plugin Name: Fresh Builder – Fresh Crackers DEV
  * Description: První instalace obsahu a struktury Fresh Crackers na testovací WordPress.
- * Version: 0.2.0-beta.3
+ * Version: 0.2.0-beta.4
  * Requires at least: 6.4
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) { exit; }
-define('FRESH_BUILDER_VERSION', '0.2.0-beta.3');
+define('FRESH_BUILDER_VERSION', '0.2.0-beta.4');
 require_once __DIR__ . '/p0.php';
 function fb_site_data() {
     $data = json_decode(file_get_contents(__DIR__ . '/site-data.json'), true);
@@ -28,7 +28,7 @@ function fb_import_one($type, $item) {
     $id = wp_insert_post(['post_type'=>$type, 'post_name'=>$slug, 'post_title'=>sanitize_text_field($item['title']), 'post_content'=>$content, 'post_excerpt'=>fb_rewrite_links($item['excerpt'] ?? ''), 'post_status'=>'publish'], true);
     if (is_wp_error($id)) { return 'Nepodařilo se vytvořit: ' . $item['title']; }
     update_post_meta($id, '_fresh_builder_source_id', (int)($item['source_id'] ?? 0));
-    update_post_meta($id, '_fresh_builder_managed', '0.2.0-beta.3');
+    update_post_meta($id, '_fresh_builder_managed', '0.2.0-beta.4');
     $image = esc_url_raw($item['image'] ?? '');
     if ($image && in_array(wp_parse_url($image, PHP_URL_HOST), ['freshcrackers.cz','www.freshcrackers.cz'], true)) { update_post_meta($id, '_fresh_builder_image_url', $image); }
     $taxonomy = $type === 'product' ? 'product_cat' : ($type === 'post' ? 'category' : '');
