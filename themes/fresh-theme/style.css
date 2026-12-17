@@ -1,6 +1,6 @@
 /*
 Theme Name: Fresh Theme
-Version: 0.2.0-beta.2
+Version: 0.2.0-beta.3
 Text Domain: fresh-theme
 Requires at least: 6.4
 Requires PHP: 7.4
@@ -25,3 +25,27 @@ body{margin:0;color:var(--fc-color-ink);font-family:var(--fc-font-family);line-h
 .woocommerce div.product .single_add_to_cart_button.button:hover,.woocommerce a.button.alt:hover,.woocommerce button.button.alt:hover{background:var(--fc-color-secondary);color:white}
 .woocommerce div.product form.cart input.qty{width:5em}
 .fresh-main .woocommerce table{max-width:100%}
+
+/* Shared site shell: light brand header, generous desktop spacing, usable mobile navigation. */
+.fresh-header{background:#fff;color:#161616;border-bottom:1px solid #e8e8e8}
+.fresh-bar{gap:20px;align-items:center;padding:20px 0}
+.fresh-wrap{width:min(1320px,calc(100% - 48px))}
+.fresh-logo,.custom-logo{max-width:205px;max-height:68px}
+.fresh-menu{gap:clamp(12px,1.4vw,25px);align-items:center}
+.fresh-menu a{font-size:14px;font-weight:600}
+.fresh-menu a:hover,.fresh-menu .current-menu-item>a{color:#c4004c}
+.fresh-header-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.fresh-header-cta{background:var(--fc-color-primary);color:#171717;padding:12px 19px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.fresh-header-account{font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.fresh-header-cta:hover{background:#86a810}
+.fresh-main{padding:28px 0 64px}
+.fresh-footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+.fresh-footer-brand{background:#fff;padding:12px;display:inline-flex;border-radius:8px}
+.fresh-footer-brand img{max-width:180px}
+.fresh-footer-menu,.fresh-footer-links{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.fresh-footer-menu a,.fresh-footer-links a{text-decoration:none}
+.fresh-footer-menu ul{list-style:none;padding-left:12px}
+.fresh-footer a:hover{text-decoration:underline}
+@media(max-width:1100px){.fresh-bar{flex-wrap:wrap}.fresh-header-actions{margin-left:auto}.fresh-navigation{order:3;flex:0 0 100%}}
+@media(max-width:850px){.fresh-footer-grid{grid-template-columns:1fr 1fr}.fresh-wrap{width:calc(100% - 32px)}}
+@media(max-width:700px){.fresh-menu-toggle{border-radius:999px;margin-left:auto}.fresh-navigation{order:3}.fresh-header-actions{order:4;flex-wrap:wrap;margin-left:0}.fresh-footer-grid{grid-template-columns:1fr;gap:24px}.fresh-logo,.custom-logo{max-width:180px}.fresh-main{padding-top:12px}}

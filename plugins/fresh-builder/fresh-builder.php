@@ -2,12 +2,12 @@
 /**
  * Plugin Name: Fresh Builder – Fresh Crackers DEV
  * Description: První instalace obsahu a struktury Fresh Crackers na testovací WordPress.
- * Version: 0.2.0-beta.2
+ * Version: 0.2.0-beta.3
  * Requires at least: 6.4
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) { exit; }
-define('FRESH_BUILDER_VERSION', '0.2.0-beta.2');
+define('FRESH_BUILDER_VERSION', '0.2.0-beta.3');
 require_once __DIR__ . '/p0.php';
 function fb_site_data() {
     $data = json_decode(file_get_contents(__DIR__ . '/site-data.json'), true);
@@ -28,7 +28,7 @@ function fb_import_one($type, $item) {
     $id = wp_insert_post(['post_type'=>$type, 'post_name'=>$slug, 'post_title'=>sanitize_text_field($item['title']), 'post_content'=>$content, 'post_excerpt'=>fb_rewrite_links($item['excerpt'] ?? ''), 'post_status'=>'publish'], true);
     if (is_wp_error($id)) { return 'Nepodařilo se vytvořit: ' . $item['title']; }
     update_post_meta($id, '_fresh_builder_source_id', (int)($item['source_id'] ?? 0));
-    update_post_meta($id, '_fresh_builder_managed', '0.2.0-beta.2');
+    update_post_meta($id, '_fresh_builder_managed', '0.2.0-beta.3');
     $image = esc_url_raw($item['image'] ?? '');
     if ($image && in_array(wp_parse_url($image, PHP_URL_HOST), ['freshcrackers.cz','www.freshcrackers.cz'], true)) { update_post_meta($id, '_fresh_builder_image_url', $image); }
     $taxonomy = $type === 'product' ? 'product_cat' : ($type === 'post' ? 'category' : '');
@@ -63,7 +63,7 @@ function fb_create_page($slug, $title, $content) {
     return (int)$id;
 }
 function fb_setup_structure($site) {
-    if (!get_option('fresh_builder_logo_url')) { update_option('fresh_builder_logo_url', 'https://www.freshcrackers.cz/wp-content/uploads/2023/10/Fresh-Crackers-Logo.png'); }
+    if (!get_option('fresh_builder_logo_url')) { update_option('fresh_builder_logo_url', 'https://www.freshcrackers.cz/wp-content/uploads/2023/10/logo-FreshCrackers.png'); }
     foreach ($site['landing'] as $page) {
         $html = '<p>' . esc_html($page['intro']) . '</p><ul>';
         foreach ($page['links'] as $link) { $html .= '<li><a href="' . esc_url(home_url('/' . $link['slug'] . '/')) . '">' . esc_html($link['title']) . '</a></li>'; }
@@ -116,8 +116,10 @@ function fb_admin_page() {
     echo '<div class="wrap"><h1>Fresh Builder – Fresh Crackers</h1><p>Testovací instalace připraví novou úvodní stránku, navigaci, ' . esc_html(count($site['pages'] ?? [])) . ' původních stránek, ' . esc_html(count($site['posts'] ?? [])) . ' článků a při aktivním WooCommerce také produkty. Zdrojem obrázků je veřejný produkční web.</p>';
     echo '<p>Fresh Community, Fresh Advisor a Fresh Benchmarks musí být nainstalovány a nastaveny samostatně. Produkční účty, zprávy, objednávky a přístupové údaje neobsahuje. Složité Elementor formuláře a šablony je nutné doplnit.</p>';
     if (!class_exists('WooCommerce')) { echo '<div class="notice notice-warning"><p>WooCommerce není aktivní; instalátor se pokusí stáhnout a aktivovat oficiální plugin. Pokud se to nepodaří, produkty přeskočí a akci lze zopakovat.</p></div>'; }
-    echo '<p><strong>P0:</strong> Aktualizace změní pouze spravované obsahové stránky a uloží jejich původní obsah. Nenahrazuje ruční stránky, produkty, účty ani objednávky. Pro registraci povolte vytváření účtů v nastavení WooCommerce (Účty a soukromí) a poté znovu aplikujte P0.</p>';
-    echo '<p><label><input id="fb-confirm" type="checkbox"> Potvrzuji, že jde o testovací web a mám zálohu.</label></p><button class="button button-primary" id="fb-install">Nainstalovat Fresh Crackers</button> <button class="button" id="fb-p0">Aktualizovat obchodní stránky P0</button> <span id="fb-status" role="status" aria-live="polite"></span><div id="fb-log"></div></div>';
+    if (fb_p0_production()) { echo '<div class="notice notice-error"><p>Ostrý Fresh Crackers je chráněn. Tento balíček aplikujte pouze na DEV.</p></div></div>'; return; }
+    echo '<h2>Přestavba Fresh Crackers – ' . esc_html(FRESH_BUILDER_VERSION) . '</h2><p>Máte již importovaný obsah? Nepouštějte znovu první instalaci. Vyberte stránky a aplikujte nové rozvržení. Původní obsah vybraných stránek se uloží; ID, URL, produkty, ceny a objednávky se nemění. Nevybrané stránky zůstanou beze změny.</p>';
+    fb_p0_preview();
+    echo '<p><label><input id="fb-confirm" type="checkbox"> Potvrzuji, že jde o testovací web, mám zálohu a souhlasím s nahrazením obsahu vybraných stránek.</label></p><button class="button button-primary" id="fb-p0">Aplikovat nový Fresh Crackers</button> <button class="button" id="fb-install">První instalace na prázdný web</button> <p id="fb-status" role="status" aria-live="polite"></p><div id="fb-log"></div></div>';
     wp_enqueue_script('fresh-builder-install', plugin_dir_url(__FILE__) . 'install.js', ['jquery'], FRESH_BUILDER_VERSION, true);
     wp_localize_script('fresh-builder-install', 'freshBuilder', ['url'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('fb_install_site')]);
 }
@@ -165,6 +167,7 @@ function fb_prepare_woocommerce() {
 add_action('wp_ajax_fb_install_site', function () {
     if (!current_user_can('manage_options')) { wp_send_json_error(['message'=>'Nedostatečné oprávnění.'], 403); }
     check_ajax_referer('fb_install_site','nonce');
+    if (fb_p0_production()) { wp_send_json_error(['message'=>'Ostrý web je chráněn.'],403); }
     $site=fb_site_data(); if (empty($site['landing'])) { wp_send_json_error(['message'=>'Chybí obsahový balíček.']); }
     $phase=isset($_POST['phase']) ? sanitize_key(wp_unslash($_POST['phase'])) : 'pages';
     $offset=isset($_POST['offset']) ? max(0, (int)$_POST['offset']) : 0;

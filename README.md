@@ -14,7 +14,7 @@ Centrální standard tvorby, instalace a aktualizace WordPress webů.
 
 Fresh Core zůstává jediným komunikačním tunelem. Existující funkční pluginy se neduplikují. Produkční databáze se nepřepisuje daty z DEV. Repozitář je veřejný: neukládat tajné údaje, zákaznická data ani neveřejné exporty.
 
-Stav: P0 Business 0.2.0-beta.2 (DEV). Viz [návod a omezení](docs/p0-business.md).
+Stav: P0 Business 0.2.0-beta.3 (DEV). Viz [návod a omezení](docs/p0-business.md).
 
 
 Adrenaline Life TV je od 17. 12. 2026 spravována pouze v [Fresh Community](https://github.com/soufekladislav/fresh-community/tree/main/apps/adrenaline-life-tv). [Instalační balíček a manifest](https://github.com/soufekladislav/fresh-community/tree/main/Download/adrenaline-life-tv).

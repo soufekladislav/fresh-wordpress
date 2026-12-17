@@ -36,3 +36,40 @@
 .fresh-p0-page .wp-block-latest-posts.is-grid li{background:#fff;border:1px solid #e1e5df;padding:18px;border-radius:12px}
 @media(max-width:850px){.fresh-p0-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.fresh-p0-grid{grid-template-columns:minmax(0,1fr)}.fresh-p0-hero,.fresh-p0-section{padding:22px 18px;border-radius:12px}.fresh-p0-card{padding:18px}.fresh-p0-page .woocommerce ul.products[class*=columns-] li.product{float:none;width:100%;margin:0 0 14px}.fresh-p0-page .wp-block-latest-posts.is-grid li{width:100%;margin-right:0}}
+
+/* Brand content patterns, based on the original light/pink and black visual identity. */
+.fresh-p0-page{--fresh-radius:0px;--fresh-text:#171717;font-size:16px}
+.fresh-p0-hero,.fresh-p0-section{padding:clamp(28px,5.25vw,76px) clamp(20px,4.2vw,64px);margin:0;border-radius:0;border:0}
+.fresh-p0-hero{background:#fff;color:var(--fresh-text);padding-top:clamp(36px,6vw,88px);padding-bottom:clamp(46px,6.6vw,98px)}
+.fresh-p0-split{display:grid!important;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4.8vw,72px)}
+.fresh-p0-hero-copy,.fresh-p0-hero-media{min-width:0;margin:0!important}
+.fresh-p0-hero-copy h1,.fresh-p0-hero>h1{color:var(--fresh-pink);font-weight:800;font-size:clamp(35px,4.2vw,62px);letter-spacing:-.038em;line-height:1.08}
+.fresh-p0-hero-copy>p{font-size:clamp(16px,1.35vw,19px);line-height:1.75;max-width:58ch}
+.fresh-p0-page h2{color:var(--fresh-pink);font-weight:750;font-size:clamp(28px,3.2vw,44px);max-width:850px}
+.fresh-p0-dark{background:#121212;color:#fff}
+.fresh-p0-dark h2{color:#fff}
+.fresh-p0-dark .fresh-p0-hero-copy h2{color:#fff}
+.fresh-p0-section.fresh-p0-tint{background:#f6f7f2}
+.fresh-p0-accent{background:var(--fresh-accent);color:#111}
+.fresh-p0-accent h2{color:#111}
+.fresh-p0-hero .wp-block-image,.fresh-p0-hero-media .wp-block-image{margin:0}
+.fresh-p0-hero .wp-block-image img,.fresh-p0-hero-media .wp-block-image img{max-height:540px;object-fit:contain;aspect-ratio:auto;border-radius:0}
+.fresh-p0-hero-media .wp-block-buttons{justify-content:center}
+.fresh-p0-hero-media .wp-block-button__link{font-size:13px;background:#111;color:#fff;padding:9px 16px}
+.fresh-p0-grid{gap:clamp(16px,2vw,24px);margin:26px 0 0}
+.fresh-p0-card{padding:22px;border-radius:14px;box-shadow:0 8px 26px #0000000a;border:1px solid #ecece8;color:#171717}
+.fresh-p0-card h3{font-weight:700;line-height:1.25;color:#171717}
+.fresh-p0-card p{font-size:15px;line-height:1.65}
+.fresh-p0-card .wp-block-image img{aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.fresh-p0-page .wp-block-button__link{background:var(--fresh-pink);color:#fff;border-radius:999px;padding:13px 22px;font-size:14px;font-weight:700}
+.fresh-p0-page .wp-block-button__link:hover,.fresh-p0-page .wp-block-button__link:focus-visible{background:#b80046;color:#fff}
+.fresh-p0-page .wp-block-buttons .wp-block-button:nth-child(2) .wp-block-button__link{border:0;background:#111;color:#fff}
+.fresh-p0-dark .wp-block-buttons .wp-block-button:nth-child(2) .wp-block-button__link{border:1px solid #fff;background:transparent;color:#fff}
+.fresh-p0-card .wp-block-button__link{background:#f0f3e7;color:#171717;padding:10px 17px}
+.fresh-p0-process .fresh-p0-card{border:0;border-top:4px solid var(--fresh-accent);border-radius:0;box-shadow:none;background:#f6f7f2}
+.fresh-p0-page .woocommerce ul.products li.product{border-radius:12px;box-shadow:0 6px 24px #00000008;padding:18px}
+.fresh-p0-page .woocommerce ul.products li.product .price{color:#111;font-size:20px}
+.fresh-p0-page .woocommerce a.button{border-radius:999px;padding:12px 17px}
+.fresh-p0-section[id]{scroll-margin-top:25px}
+@media(max-width:850px){.fresh-p0-split{grid-template-columns:1fr;gap:30px}.fresh-p0-hero-copy{grid-row:1}.fresh-p0-hero .wp-block-image img{max-height:420px}.fresh-p0-hero,.fresh-p0-section{padding:32px 22px}}
+@media(max-width:580px){.fresh-p0-hero,.fresh-p0-section{padding:28px 16px}.fresh-p0-card{padding:16px}.fresh-p0-hero-copy h1{font-size:35px}.fresh-p0-page .wp-block-button__link{padding:12px 17px;font-size:13px}}

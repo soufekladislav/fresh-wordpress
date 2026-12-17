@@ -2,7 +2,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import hashlib, json
 root = Path(__file__).resolve().parents[1]
-version = '0.2.0-beta.2'
+version = '0.2.0-beta.3'
 packages = []
 for relative, required in [('themes/fresh-theme','style.css'),('plugins/fresh-builder','fresh-builder.php')]:
     source = root/relative

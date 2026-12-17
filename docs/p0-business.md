@@ -1,11 +1,18 @@
-# Fresh WordPress 0.2.0-beta.2 – P0 Business (DEV)
- 
-Aktualizujte Fresh Theme i Fresh Builder ze složky download. V administraci **Nástroje → Fresh Builder** potvrďte zálohu a testovací web, klikněte na **Aktualizovat obchodní stránky P0**. Při prvním importu na prázdný DEV se P0 aplikuje po vytvoření struktury automaticky. Na existujícím webu se původní data znovu neimportují.
+# Fresh Crackers na míru – 0.2.0-beta.3 (DEV)
 
-- Obsahový balíček: plugins/fresh-builder/packages/freshcrackers/p0.json. Builder sestaví nativní Gutenberg bloky, které lze upravovat ve Stránkách. WooCommerce shortcode products používá ID skutečných produktů (zjištěných podle slugů), aktuální ceny a nativní nákup. Produkty bez WooCommerce se nezakládají, seznam se nahradí poptávkou.
-- Stávající ID, slug, uživatelé, objednávky, produktové ceny a nastavení zůstávají. Stránky nespravované instalátorem, nepublikované a Elementor stránky jsou přeskočeny. Při prvním P0 se spravovaný obsah nahradí po výslovném potvrzení zálohy. Zůstane uložen původní obsah a název v metadatu _fb_p0_original a ve standardních revizích (pokud jsou povolené). Opakovaná P0 aktualizace nepřepisuje ručně upravený P0 obsah.
-- Registrace: WooCommerce → Nastavení → Účty a soukromí → povolit vytvoření účtu na stránce Můj účet, dle potřeby. P0 zachovává stávající nastavení; znovu aplikujte P0 pro změnu textů odkazů. Kontaktní formulář používá stávající shortcode, nonce a wp_mail; ověřte doručení na DEV.
-- Grafika dle dodaných Elementor šablon 9200, 8673, 9031, 8551 a 9268: Poppins, #9EC415, #E40058, #111111 a světlé plochy. Zachována veřejná URL obrázků a logo z beta.1. Téma obsahuje pouze univerzální prezentační CSS a nativní WooCommerce šablonu.
-- Integrace Fresh Advisor, Community, Benchmarks, Affiliate, dotací a interních aplikací nejsou součástí tohoto P0. Právní stránky, detailní příběh, obchodnický shortcode a existující kalkulačka zůstávají zachovány. Obrázky jsou zatím z produkce. Ověření prohlížečem a doručování e-mailů až na DEV.
+Aktualizujte **Fresh Theme i Fresh Builder** ze složky download. V administraci **Nástroje → Fresh Builder** zkontrolujte seznam stránek, potvrďte zálohu a klikněte na **Aplikovat nový Fresh Crackers**. Krok je záměrný: samotná aktualizace souborů pluginu nemění obsah v databázi WordPressu. První instalaci použijte pouze na prázdném webu.
 
-Testování: python3 tests/check_p0.py a tests/check_packages.py; node --check; GitHub Actions obsahuje PHP lint a WordPress smoke test. Před nasazením produkce je nutná kontrola skutečného webu, objednávky a registrace.
+## Rozsah
+- Vizuální reference: aktuální veřejná titulní stránka www.freshcrackers.cz a dodaná Elementor šablona 9200 (komiks, poster, Fresh Lab), původní logo logo-FreshCrackers.png a známé produktové ilustrace. Poppins, #9EC415, #E40058, #121212, bílá; široká světlá hlavička, výrazné růžové CTA, kontrastní sekce, mobilní menu.
+- Domů: skutečná nastavená titulní stránka, zákaznické cíle, živé nabídky, postup data–strategie–realizace, Fresh Lab, projekty, magazín a kontakt. Podnikání zachovává adresu /sluzby/. Šest tematických landing pages a další hlavní obsahové stránky mají relevantní ilustrace, konkrétní doporučené produkty a CTA.
+- WooCommerce zůstává jediným zdrojem produktů, cen a nákupu. Odkazy na účet využívají stávající WooCommerce stránku. Pro registraci povolte vytváření účtů na stránce Můj účet v nastavení WooCommerce.
+- Všechny stránky jsou editovatelné jako nativní WP bloky. Obrázky a původní video jsou pro tuto verzi odkazovány z produkčního webu, video se nespouští automaticky. Žádné nové závislosti na Elementoru.
+
+## Ochrana stávajících dat
+- Přehled v instalátoru ukazuje přesná ID a odkazy, umožňuje vynechat jednotlivé stránky. Výslovný výběr umožňuje přestavět i ručně vytvořenou či Elementor stránku. Bez explicitního výběru se ruční obsah nepřepisuje.
+- Zachování ID, slugů, účtů, objednávek, cen a nastavení. Chráněny jsou WooCommerce funkční stránky, právní stránky a nepublikované stránky. Na hostech freshcrackers.cz a www.freshcrackers.cz je aplikace P0 a první instalace blokována.
+- Původní obsah, název, Elementor režim a šablona se ukládají do metadat _fb_p0_original a poslední verze do _fb_p0_previous. Standardní WP revize jsou zachovány, pokud jsou aktivní. Vybraná Elementor stránka přejde na nativní režim; její Elementor data nejsou smazána. Před instalací je rovněž nezbytná úplná záloha.
+- Pokud byl stávající obsah ručně upraven, při dalším explicitním výběru se nahradí. Nevybírejte proto stránky, které chcete ponechat.
+
+## Testování
+Sestavení: scripts/build-release.py; testy: tests/check_packages.py, tests/check_p0.py, JS/PHP lint a real WordPress + WooCommerce smoke test v GitHub Actions. Po aplikaci otevřete skutečnou titulní stránku, /sluzby/, ostatní vybrané stránky na DEV, zkontrolujte mobil, živé nabídky, účet a vymažte případnou LiteSpeed cache. Odesílání kontaktu, registrace, objednávka, Fresh Advisor, Community, Benchmarks, Affiliate a další integrace patří do následné kontroly. Ostrý web v této verzi nenasazovat.

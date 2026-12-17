@@ -1,13 +1,13 @@
 {
-  "version": "0.2.0-beta.2",
+  "version": "0.2.0-beta.3",
   "pages": {
     "fresh-pilot": {
       "title": "Domů",
-      "headline": "Chytrý partner pro vaše podnikání.",
-      "intro": "Správná data pro správné rozhodnutí. Společně najdeme cestu k zákazníkům, zjednodušíme práci a postavíme obchodní systém, který dává smysl.",
-      "image": "https://www.freshcrackers.cz/wp-content/uploads/2023/10/uvod-predel_2560x800_FC-komunita2.jpg",
-      "action": "Probrat svůj záměr",
-      "section": "Co právě potřebujete vyřešit?",
+      "headline": "Chytrý partner pro vaše podnikání",
+      "intro": "Data, strategie, obsah, akvizice a AI. Pomáháme podnikatelům rozhodovat se na základě správných informací, získávat zákazníky a budovat funkční obchodní systém.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/10/placeholder-12-1-1.png",
+      "action": "Konzultace zdarma",
+      "section": "S čím potřebujete pomoci?",
       "cards": [
         "finance-a-dotace",
         "ziskavani-zakazniku",
@@ -38,17 +38,20 @@
       "more": [
         "fresh-business",
         "prilezitosti",
-        "magazin",
         "nastroje"
       ],
       "references": true,
-      "closing": "Nemusíte vědět, jaké řešení potřebujete. Stačí nám říct, co chcete změnit."
+      "closing": "Nemusíte vědět, jaké řešení potřebujete. Stačí nám říct, co chcete změnit.",
+      "video": "https://www.freshcrackers.cz/wp-content/uploads/2026/10/freshcrackers-cinematic-slow-audio-1-1-1.mp4",
+      "latest": true,
+      "lab": true,
+      "process_title": "Správná data. Správné rozhodnutí. Konkrétní realizace."
     },
     "sluzby": {
       "title": "Podnikání",
-      "headline": "Nezačínejte službou. Začněte tím, co potřebujete vyřešit.",
-      "intro": "Od informací a rozhodnutí přes získávání zákazníků až po automatizaci. Vyberte si svůj cíl a najděte konkrétní řešení, nikoli katalog technologií.",
-      "action": "Najít správný první krok",
+      "headline": "Posuňte své podnikání dál",
+      "intro": "Potřebujete více zákazníků, lépe se rozhodovat, zjednodušit provoz nebo rozjet nový projekt? Začněte svým cílem. Najdeme vhodné řešení a konkrétní první krok.",
+      "action": "Konzultace zdarma",
       "section": "Vyberte svůj podnikatelský cíl",
       "cards": [
         "finance-a-dotace",
@@ -85,7 +88,9 @@
         "fresh-security"
       ],
       "references": true,
-      "closing": "Nejste si jistí? Společný čas nebo krátká poptávka nám pomohou najít směr."
+      "closing": "Nejste si jistí? Společný čas nebo krátká poptávka nám pomohou najít směr.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/marketing-partner.png",
+      "process_title": "Jak společně najdeme řešení"
     },
     "finance-a-dotace": {
       "title": "Finance a dotace",
@@ -115,7 +120,9 @@
         "rozvoj-firmy",
         "fresh-business"
       ],
-      "closing": "Napište nám obor, plánovanou investici a místo realizace."
+      "closing": "Napište nám obor, plánovanou investici a místo realizace.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/10/eda-finance.jpg",
+      "offer_title": "Nejprve si ujasněme možnosti financování"
     },
     "ziskavani-zakazniku": {
       "title": "Získávání zákazníků",
@@ -148,7 +155,9 @@
         "marketingova-kalkulacka",
         "data-a-pruzkumy"
       ],
-      "closing": "Popište, jak dnes získáváte zákazníky a co vám nefunguje."
+      "closing": "Popište, jak dnes získáváte zákazníky a co vám nefunguje.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/social.png",
+      "offer_title": "Vyberte cestu k novým zákazníkům"
     },
     "data-a-pruzkumy": {
       "title": "Data a průzkumy",
@@ -179,7 +188,9 @@
         "marketingova-kalkulacka",
         "magazin"
       ],
-      "closing": "Řekněte nám, co potřebujete zjistit a proč."
+      "closing": "Řekněte nám, co potřebujete zjistit a proč.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/data-analytik.png",
+      "offer_title": "Data pro konkrétní podnikatelské rozhodnutí"
     },
     "automatizace": {
       "title": "Automatizace",
@@ -212,7 +223,9 @@
         "fresh-lab",
         "nastroje"
       ],
-      "closing": "Kterou činnost opakujete každý den a kolik času vám bere?"
+      "closing": "Kterou činnost opakujete každý den a kolik času vám bere?",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/workflow.png",
+      "offer_title": "Začněte konkrétním procesem"
     },
     "online-podnikani": {
       "title": "Online podnikání",
@@ -246,7 +259,9 @@
         "fresh-security"
       ],
       "references": true,
-      "closing": "Nevíte, zda potřebujete web, e-shop nebo aplikaci? Projdeme to společně."
+      "closing": "Nevíte, zda potřebujete web, e-shop nebo aplikaci? Projdeme to společně.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/web-standard.png",
+      "offer_title": "Od vizitky po funkční e-shop"
     },
     "rozvoj-firmy": {
       "title": "Rozvoj firmy",
@@ -279,7 +294,9 @@
         "prilezitosti",
         "automatizace"
       ],
-      "closing": "Co má vaše firma zvládnout v příštích měsících?"
+      "closing": "Co má vaše firma zvládnout v příštích měsících?",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/projekt-manager.png",
+      "offer_title": "Získejte partnera pro další krok"
     },
     "fresh-business": {
       "title": "Fresh Business",
@@ -313,7 +330,8 @@
         "data-a-pruzkumy",
         "vydelavejte-s-nami"
       ],
-      "closing": "Chcete se zapojit nebo navrhnout téma? Ozvěte se nám."
+      "closing": "Chcete se zapojit nebo navrhnout téma? Ozvěte se nám.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2023/10/uvod-predel_2560x800_FC-komunita2.jpg"
     },
     "prilezitosti": {
       "title": "Příležitosti",
@@ -345,7 +363,8 @@
         "fresh-business",
         "o-nas"
       ],
-      "closing": "Napište, jak si spolupráci představujete."
+      "closing": "Napište, jak si spolupráci představujete.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/projekt-manager.png"
     },
     "vydelavejte-s-nami": {
       "title": "Vydělávejte s námi",
@@ -376,7 +395,8 @@
         "prilezitosti",
         "fresh-business"
       ],
-      "closing": "Chcete vědět, jak se zapojit?"
+      "closing": "Chcete vědět, jak se zapojit?",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/marketing-partner.png"
     },
     "weby": {
       "title": "Weby",
@@ -409,7 +429,8 @@
         "ziskavani-zakazniku",
         "online-podnikani"
       ],
-      "closing": "Pošlete nám adresu svého webu nebo popis nového projektu."
+      "closing": "Pošlete nám adresu svého webu nebo popis nového projektu.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/webova-vizitka.png"
     },
     "fresh-ai": {
       "title": "Fresh AI",
@@ -444,7 +465,8 @@
         "fresh-lab",
         "nastroje"
       ],
-      "closing": "Povězte nám, kde dnes AI nebo automatizaci potřebujete."
+      "closing": "Povězte nám, kde dnes AI nebo automatizaci potřebujete.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/ai-agent.png"
     },
     "nastroje": {
       "title": "Nástroje",
@@ -465,7 +487,8 @@
         "shop-fresh",
         "pwa-aplikace"
       ],
-      "closing": "Potřebujete vlastní řešení nebo napojení?"
+      "closing": "Potřebujete vlastní řešení nebo napojení?",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/10/fresh-hub.png"
     },
     "shop-fresh": {
       "title": "Shop Fresh",
@@ -496,7 +519,8 @@
         "online-podnikani",
         "nastroje"
       ],
-      "closing": "Napište, jak dnes spravujete produkty a kde ztrácíte čas."
+      "closing": "Napište, jak dnes spravujete produkty a kde ztrácíte čas.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/shop1.jpg"
     },
     "fresh-lab": {
       "title": "Fresh Lab",
@@ -604,7 +628,8 @@
         "ziskavani-zakazniku",
         "marketingova-kalkulacka"
       ],
-      "closing": "Jaké výsledky očekáváte od svého marketingu?"
+      "closing": "Jaké výsledky očekáváte od svého marketingu?",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/marketing-partner.png"
     },
     "data-a-analyzy": {
       "title": "Data a analýzy",
@@ -634,7 +659,8 @@
         "data-a-pruzkumy",
         "marketingova-kalkulacka"
       ],
-      "closing": "Napište nám otázku, na kterou hledáte odpověď."
+      "closing": "Napište nám otázku, na kterou hledáte odpověď.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/data-analytik.png"
     },
     "pro-partnery": {
       "title": "Pro partnery",
@@ -660,7 +686,8 @@
         "obchodnik",
         "vydelavejte-s-nami"
       ],
-      "closing": "Domluvme si pravidla spolupráce."
+      "closing": "Domluvme si pravidla spolupráce.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/marketing-partner.png"
     },
     "pro-freelancery": {
       "title": "Pro freelancery",
@@ -686,7 +713,8 @@
         "pro-partnery",
         "nastroje"
       ],
-      "closing": "Napište nám, čemu se věnujete a jak chcete spolupracovat."
+      "closing": "Napište nám, čemu se věnujete a jak chcete spolupracovat.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/05/wp-specialist.png"
     },
     "pro-investory": {
       "title": "Pro investory",
@@ -712,7 +740,8 @@
         "fresh-lab",
         "o-nas"
       ],
-      "closing": "Představte nám svůj zájem a očekávání."
+      "closing": "Představte nám svůj zájem a očekávání.",
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/10/eda-finance.jpg"
     },
     "o-nas": {
       "title": "O nás",
@@ -811,7 +840,8 @@
         "o-nas"
       ],
       "closing": "Zanechte nám kontakt a stručné zadání.",
-      "contact": true
+      "contact": true,
+      "image": "https://www.freshcrackers.cz/wp-content/uploads/2026/09/ladislav-1.jpg"
     }
   }
 }

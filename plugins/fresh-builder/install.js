@@ -4,13 +4,15 @@ jQuery(function($){
     const button=$('#fb-p0'), install=$('#fb-install'), status=$('#fb-status'), log=$('#fb-log');
     button.on('click',function(){
         if(!$('#fb-confirm').is(':checked')){status.text('Potvrďte prosím testovací web a zálohu.');return;}
+        const selection=$('.fb-target:checked:not(:disabled)').map(function(){return this.value}).get();
+        if(!selection.length){status.text('Vyberte alespoň jednu stránku.');return;}
         button.prop('disabled',true);install.prop('disabled',true);log.empty();status.text('Sestavuji obchodní stránky…');
-        $.post(freshBuilder.url,{action:'fb_apply_p0',nonce:freshBuilder.nonce})
+        $.post(freshBuilder.url,{action:'fb_apply_p0',nonce:freshBuilder.nonce,selection:selection,confirmed:1})
             .done(function(r){
-                if(!r.success){status.text('Aktualizace se nezdařila.');return;}
+                if(!r.success){status.text((r.data&&r.data.message)||'Aktualizace se nezdařila.');return;}
                 const messages=r.data.messages||[];
                 messages.forEach(m=>log.append($('<p>').text(m)));
-                status.text(messages.some(m=>m.startsWith('CHYBA'))?'Aktualizace dokončena s chybami – viz výpis.':'Aktualizace dokončena – zkontrolujte výpis a web.');
+                status.text(messages.some(m=>m.startsWith('CHYBA'))?'Aktualizace dokončena s chybami – viz výpis.':'Aktualizace dokončena – otevřete web a obnovte tuto stránku pro nový přehled.');
             }).fail(()=>status.text('Spojení se přerušilo. Zkontrolujte web a akci případně zopakujte.'))
             .always(()=>{button.prop('disabled',false);install.prop('disabled',false);});
     });
