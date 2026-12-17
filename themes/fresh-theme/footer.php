@@ -1,0 +1,1 @@
+<?php if (!defined('ABSPATH')) { exit; } ?></main><footer class="fresh-footer"><div class="fresh-wrap"><?php echo esc_html(get_bloginfo('name')); ?> · <?php echo esc_html(get_bloginfo('description')); ?></div></footer><?php wp_footer(); ?></body></html>
